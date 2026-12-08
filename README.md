@@ -43,7 +43,7 @@ If either fails to load, the site still works. You'll get system fonts or normal
 3. Go to **Settings → Pages → Build and deployment**. Under **Source**, choose **Deploy from a branch**, select `main` and `/ (root)`, then click **Save**.
 4. The site goes live at `https://<username>.github.io/<repo>/`. Every path is relative, so it works at that address or on a custom domain.
 
-GitHub Pages can't receive form submissions, so use Formspree for the enquiry form (see below).
+GitHub Pages can't receive form submissions itself, so the enquiry form emails through FormSubmit (see below).
 
 ---
 
@@ -140,14 +140,15 @@ The founder section (Eldho Joseph) uses real copy and photo (`assets/images/foun
 
 ## Connecting the enquiry form
 
-There's no backend yet. The form validates input and shows an animated "Thank you" state, but doesn't send anything. The comment above the `<form>` in the Contact section explains the options:
+The form (name, email, phone required; message optional) is emailed through [FormSubmit](https://formsubmit.co): free, no account, works on GitHub Pages. `js/form.js` POSTs it with `fetch`. Every message is a popup toast, with no inline text: validation errors, "Thank you", and send failures. Invalid fields also get a red outline.
 
-- **Formspree** (works on GitHub Pages): set `action="https://formspree.io/f/YOUR_ID" method="POST"` on the `<form>`.
-- **Netlify Forms** (only if hosted on Netlify): add `data-netlify="true"` and `<input type="hidden" name="form-name" value="enquiry">`.
+- **Which inbox:** the address at the end of the form's `action` (`https://formsubmit.co/ajax/ADDRESS`). It's currently `paappansframes@gmail.com`.
+- **Activation:** the first enquiry sent to a new address isn't delivered. FormSubmit emails that inbox an "Activate Form" link instead, and the site shows a toast saying so. Click the link once, and from then on every enquiry arrives.
+- Set `USE_REMOTE = false` in `js/form.js` to demo the form without sending.
+- FormSubmit's server was down (Cloudflare 521) on 2026-12-08. While it's down, visitors get the error toast pointing them to WhatsApp. [Web3Forms](https://web3forms.com) is a drop-in alternative if that keeps happening.
+- `PF.toast('Message', 'success' | 'error')` can show the same popup from any script.
 
-Then set `USE_REMOTE = true` at the top of `js/form.js`. The form will POST with `fetch` and keep the same success animation.
-
-Clicking a service card (Services section) jumps to the form with that service pre-selected in "Service of interest". The footer newsletter field is front-end only (`main.js`, "Newsletter"). Connect it to Mailchimp, Brevo or similar the same way.
+The footer newsletter field is front-end only (`main.js`, "Newsletter"). Connect it to Mailchimp, Brevo or similar the same way.
 
 ---
 

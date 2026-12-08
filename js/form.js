@@ -1,71 +1,101 @@
 /* ==========================================================================
-   FORMS — inline validation, accessible errors, animated success state
+   FORMS — validation + sending, with every message shown as a popup toast
+   (no inline messages; invalid fields just get a red outline).
 
-   No backend is connected yet. To send enquiries:
-     1. Point the <form action="…"> at Formspree (https://formspree.io/f/ID)
-        or enable Netlify Forms (see the comment above each form in the HTML).
-     2. Set USE_REMOTE = true below. The form is then POSTed with fetch and
-        the same success animation is shown when the service accepts it.
+   Enquiries are POSTed with fetch to the form's action: FormSubmit's AJAX
+   endpoint, https://formsubmit.co/ajax/<inbox>. The inbox at the end of that
+   URL (in index.html) receives the email.
+   Set USE_REMOTE = false to demo the form without sending anything.
    ========================================================================== */
 (function () {
   'use strict';
 
-  var USE_REMOTE = false; // ← set to true once the form action points to Formspree / Netlify
+  var USE_REMOTE = true;
+  var TIMEOUT_MS = 15000;
 
   var doc = document;
 
-  var MESSAGES = {
-    valueMissing: 'Please fill in this field.',
-    typeMismatch: 'Please enter a valid email address.',
-    patternMismatch: 'Please enter a valid phone number, e.g. +91 98765 43210.',
-    tooShort: 'Please tell us a little more (at least 20 characters).',
-    pastDate: 'Please choose a date in the future.',
-    selectMissing: 'Please choose an option.',
-  };
+  /* ------------------------------------------------------------------------
+     Toast — small popup message, bottom-centre, auto-hides.
+     PF.toast('Message', 'success' | 'error')
+     ------------------------------------------------------------------------ */
+  var toastWrap = null;
+  function toast(message, type) {
+    if (!toastWrap) {
+      toastWrap = doc.createElement('div');
+      toastWrap.className = 'toast-region';
+      doc.body.appendChild(toastWrap);
+    }
+    // One message at a time: a new toast replaces the old one
+    Array.prototype.forEach.call(toastWrap.children, function (old) { old.remove(); });
 
-  // yyyy-mm-dd for today (local time)
-  function today() {
-    var d = new Date();
-    var m = String(d.getMonth() + 1).padStart(2, '0');
-    var day = String(d.getDate()).padStart(2, '0');
-    return d.getFullYear() + '-' + m + '-' + day;
+    var isError = type === 'error';
+    var el = doc.createElement('div');
+    el.className = 'toast toast--' + (isError ? 'error' : 'success');
+    // errors interrupt screen readers; success is announced politely
+    el.setAttribute('role', isError ? 'alert' : 'status');
+    el.innerHTML =
+      '<span class="toast__icon" aria-hidden="true">' +
+      (isError
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.8"/></svg>') +
+      '</span><p class="toast__text"></p>' +
+      '<button class="toast__close" type="button" aria-label="Dismiss message">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+    el.querySelector('.toast__text').textContent = message;
+    toastWrap.appendChild(el);
+
+    var timer;
+    var hide = function () {
+      clearTimeout(timer);
+      el.classList.remove('is-visible');
+      setTimeout(function () { el.remove(); }, 400);
+    };
+    el.querySelector('.toast__close').addEventListener('click', hide);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { el.classList.add('is-visible'); });
+    });
+    timer = setTimeout(hide, isError ? 7000 : 6000);
+  }
+  window.PF = window.PF || {};
+  window.PF.toast = toast;
+
+  /* ------------------------------------------------------------------------
+     Validation
+     ------------------------------------------------------------------------ */
+  // Field name for messages, from its label ("Your name *" → "your name")
+  function fieldName(input) {
+    var label = doc.querySelector('label[for="' + input.id + '"]');
+    var text = label ? label.textContent.replace(/\*|\(optional\)/g, '').trim() : 'this field';
+    return text.charAt(0).toLowerCase() + text.slice(1);
   }
 
   function errorFor(input) {
     var v = input.validity;
-    if (v.valueMissing) return input.tagName === 'SELECT' ? MESSAGES.selectMissing : MESSAGES.valueMissing;
-    if (v.typeMismatch) return MESSAGES.typeMismatch;
-    if (v.patternMismatch) return MESSAGES.patternMismatch;
-    if (v.tooShort) return MESSAGES.tooShort;
-    if (input.type === 'email' && input.value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim())) {
-      return MESSAGES.typeMismatch;
+    var value = input.value.trim();
+    if (v.valueMissing || (input.required && !value)) return 'Please enter ' + fieldName(input) + '.';
+    if (input.type === 'email' && (v.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value))) {
+      return 'Please enter a valid email address.';
     }
-    if (input.hasAttribute('data-future-date') && input.value && input.value < today()) return MESSAGES.pastDate;
-    if (v.rangeUnderflow) return MESSAGES.pastDate;
+    if (v.patternMismatch) return 'Please enter a valid phone number, e.g. +91 81568 98478.';
+    if (v.tooShort) return 'Please tell us a little more.';
     return '';
   }
 
-  function showError(input, message) {
-    var field = input.closest('.field');
-    var out = doc.getElementById(input.id + '-error');
-    if (!field) return;
-    field.classList.toggle('is-invalid', !!message);
-    field.classList.toggle('is-valid', !message && !!input.value);
-    if (message) input.setAttribute('aria-invalid', 'true');
-    else input.removeAttribute('aria-invalid');
-    if (out) out.textContent = message;
-  }
-
+  // Marks the field red/green; the message itself goes in a toast
   function validate(input) {
     var msg = errorFor(input);
-    showError(input, msg);
-    return !msg;
+    var field = input.closest('.field');
+    if (field) {
+      field.classList.toggle('is-invalid', !!msg);
+      field.classList.toggle('is-valid', !msg && !!input.value);
+    }
+    if (msg) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+    return msg;
   }
 
   doc.querySelectorAll('form[data-validate]').forEach(function (form) {
-    var panel = form.closest('[data-form-panel]');
-    var status = form.querySelector('[data-form-status]');
-    var success = panel && panel.querySelector('[data-form-success]');
     var submitBtn = form.querySelector('[type="submit"]');
     var fields = Array.prototype.slice.call(form.querySelectorAll('.field__input'));
 
@@ -73,9 +103,7 @@
     form.setAttribute('novalidate', '');
 
     fields.forEach(function (input) {
-      if (input.hasAttribute('data-future-date')) input.setAttribute('min', today());
-
-      // Validate after the first blur, then live while correcting
+      // After the first blur, keep the outline in sync while correcting
       input.addEventListener('blur', function () {
         if (input.value || input.dataset.touched) validate(input);
         input.dataset.touched = '1';
@@ -83,95 +111,93 @@
       input.addEventListener('input', function () {
         if (input.closest('.field').classList.contains('is-invalid')) validate(input);
       });
-      input.addEventListener('change', function () {
-        if (input.tagName === 'SELECT' || input.type === 'date') validate(input);
-      });
     });
 
-    // Pre-select a service from ?service=film (e.g. a link from Instagram)
-    var service = new URLSearchParams(location.search).get('service');
-    var serviceSelect = form.querySelector('select[name="service"]');
-    if (service && serviceSelect && serviceSelect.querySelector('option[value="' + service + '"]')) {
-      serviceSelect.value = service;
-    }
-
-    // Service cards (Services section) jump to the form with that service selected
-    if (serviceSelect) {
-      doc.querySelectorAll('[data-service]').forEach(function (link) {
-        link.addEventListener('click', function () {
-          var value = link.getAttribute('data-service');
-          if (serviceSelect.querySelector('option[value="' + value + '"]')) {
-            serviceSelect.value = value;
-            validate(serviceSelect);
-          }
-        });
-      });
-    }
+    var sending = false;
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (status) status.textContent = '';
+      if (sending) return;
 
       var firstInvalid = null;
+      var firstMsg = '';
       fields.forEach(function (input) {
-        if (!validate(input) && !firstInvalid) firstInvalid = input;
+        var msg = validate(input);
+        if (msg && !firstInvalid) { firstInvalid = input; firstMsg = msg; }
       });
 
       if (firstInvalid) {
-        if (status) status.textContent = 'Please check the highlighted fields.';
+        toast(firstMsg, 'error');
         firstInvalid.focus();
         return;
       }
 
+      // Honeypot filled → a bot; pretend it worked, send nothing
+      var honey = form.querySelector('[name="_honey"]');
+      if (honey && honey.value) { form.reset(); return; }
+
       // Sending state
+      sending = true;
       var original = submitBtn.innerHTML;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending…';
 
-      var done = function () {
+      var finish = function () {
+        sending = false;
         submitBtn.disabled = false;
         submitBtn.innerHTML = original;
+      };
+
+      var done = function () {
+        finish();
         form.reset();
         fields.forEach(function (i) {
-          var f = i.closest('.field');
-          f.classList.remove('is-valid', 'is-invalid');
+          i.closest('.field').classList.remove('is-valid', 'is-invalid');
+          i.removeAttribute('aria-invalid');
           delete i.dataset.touched;
         });
-        if (panel) panel.classList.add('is-sent');
-        if (success) success.focus();
+        toast('Thank you! Your enquiry has been sent — we’ll reply within 24 hours.', 'success');
       };
 
-      var fail = function () {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = original;
-        if (status) status.textContent = 'Sorry, something went wrong. Please try again or message us on WhatsApp.';
+      var fail = function (detail) {
+        finish();
+        if (detail && window.console) console.warn('Enquiry form:', detail);
+        toast('Sorry, your enquiry couldn’t be sent right now. Please try again in a moment or message us on WhatsApp.', 'error');
       };
 
-      if (USE_REMOTE && form.action && form.getAttribute('action') !== '#') {
-        fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' },
-        })
-          .then(function (res) {
-            if (res.ok) done();
-            else fail();
-          })
-          .catch(fail);
-      } else {
-        // Demo mode: simulate a short network delay
-        setTimeout(done, 900);
+      if (!USE_REMOTE || !form.action || form.getAttribute('action') === '#') {
+        setTimeout(done, 900); // demo mode
+        return;
       }
-    });
 
-    // "Send another enquiry"
-    var reset = panel && panel.querySelector('[data-form-reset]');
-    if (reset) {
-      reset.addEventListener('click', function () {
-        panel.classList.remove('is-sent');
-        var first = form.querySelector('.field__input');
-        if (first) first.focus();
-      });
-    }
+      var controller = 'AbortController' in window ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, TIMEOUT_MS);
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+        signal: controller ? controller.signal : undefined,
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return null; }).then(function (data) {
+            clearTimeout(timer);
+            // FormSubmit replies { success: "true" | "false", message }
+            if (res.ok && data && String(data.success) === 'true') {
+              done();
+            } else if (data && /activat/i.test(data.message || '')) {
+              // First enquiry to a new inbox: FormSubmit sent an activation email
+              finish();
+              toast('Almost there: this form needs a one-time activation. Check the receiving inbox for FormSubmit’s “Activate Form” email, click it, then send again.', 'error');
+            } else {
+              fail((data && data.message) || 'HTTP ' + res.status);
+            }
+          });
+        })
+        .catch(function (err) {
+          clearTimeout(timer);
+          fail(err && err.name === 'AbortError' ? 'timed out' : 'network error — the form service may be down');
+        });
+    });
   });
 })();

@@ -378,8 +378,12 @@
   position: relative;
   display: flex;
   align-items: flex-end;
+  /* One browser screen tall (svh = height with mobile toolbars shown). A
+     min-height, not a fixed height, so on very short screens the hero grows
+     instead of pushing its content up under the header. */
+  min-height: 100vh;
   min-height: 100svh;
-  padding: calc(var(--header-h) + 3rem) 0 clamp(5rem, 9vw, 8rem);
+  padding: calc(var(--header-h) + 1.5rem) 0 clamp(4rem, 12svh, 8rem);
   background: var(--color-forest-deep);
   color: var(--color-on-dark);
   overflow: hidden;
@@ -443,6 +447,9 @@
 .hero__title {
   margin-top: 1.1rem;
   max-width: 12ch;
+  /* Also capped by screen height, so short laptops and landscape phones still
+     fit the whole hero in one screen */
+  font-size: min(var(--fs-4xl), 11svh);
   color: var(--color-on-dark);
 }
 
@@ -457,43 +464,6 @@
   flex-wrap: wrap;
   gap: 0.9rem;
   margin-top: 2rem;
-}
-
-.hero__features {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 2.6rem;
-  max-width: 520px;
-}
-
-.hero__feature {
-  display: grid;
-  gap: 0.15rem;
-  padding-right: 1rem;
-  font-size: var(--fs-sm);
-}
-
-.hero__feature + .hero__feature {
-  padding-left: 1rem;
-  border-left: 1px solid var(--color-line-dark);
-}
-
-.hero__feature svg {
-  width: 26px;
-  height: 26px;
-  margin-bottom: 0.55rem;
-  color: var(--color-gold-light);
-}
-
-.hero__feature strong {
-  font-weight: var(--fw-medium);
-  color: var(--color-on-dark);
-}
-
-.hero__feature span {
-  font-size: var(--fs-xs);
-  color: var(--color-on-dark-muted);
-  line-height: 1.5;
 }
 
 /* Slide progress dots (buttons) */
@@ -572,16 +542,63 @@
   animation: scroll-cue 2.2s var(--ease-in-out) infinite;
 }
 
-/* Phones: dots sit above the content, top-right, so they never collide */
+/* Phones: the buttons stack and fill the width, so the dots sit centred
+   below them at the bottom, with room kept under the content */
 @media (max-width: 767px) {
+  .hero {
+    padding-bottom: 6.5rem;
+  }
+
+  /* The long label wraps on phones; drop its trailing rule so it doesn't dangle */
+  .hero .label--line::after {
+    display: none;
+  }
+
   .hero__counter {
-    top: calc(var(--header-h) + 0.5rem);
-    bottom: auto;
+    right: auto;
+    left: 50%;
+    bottom: 2.75rem;
+    transform: translateX(-50%);
+  }
+}
+
+/* Short phones (e.g. 360×640): tighter spacing so the dots stay on screen */
+@media (max-width: 767px) and (max-height: 700px) {
+  .hero {
+    padding-bottom: 5.25rem;
+  }
+
+  .hero__counter {
+    bottom: 2rem;
+  }
+
+  .hero .hero__text {
+    margin-top: 1rem;
+  }
+
+  .hero__actions {
+    gap: 0.7rem;
+    margin-top: 1.4rem;
+  }
+}
+
+/* Short wide screens (small laptops, landscape phones): tighter vertical rhythm */
+@media (max-height: 700px) and (min-width: 768px) {
+  .hero {
+    padding-bottom: 3.5rem;
+  }
+
+  .hero .hero__text {
+    margin-top: 1rem;
+  }
+
+  .hero__actions {
+    margin-top: 1.4rem;
   }
 }
 
 @media (min-width: 1200px) {
-  /* only where there's clear space between the features row and the dots */
+  /* only on wide screens, where there's clear space beside the content and the dots */
   .scroll-cue {
     display: flex;
   }
@@ -823,6 +840,10 @@
   height: clamp(120px, 18vw, 240px);
   color: var(--color-sage);
   pointer-events: none;
+  /* Fade the hills out at the bottom so they don't end in a hard edge
+     against the next section */
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
 }
 
 .process__scene svg {

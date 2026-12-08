@@ -965,17 +965,6 @@ select.field__input {
   color: rgba(107, 97, 88, 0.75);
 }
 
-.field__error {
-  min-height: 0;
-  margin-top: 0.35rem;
-  font-size: var(--fs-xs);
-  color: var(--color-error);
-}
-
-.field__error:empty {
-  display: none;
-}
-
 .field.is-invalid .field__input {
   border-color: var(--color-error);
   animation: field-shake 0.4s var(--ease-out);
@@ -990,15 +979,6 @@ select.field__input {
   color: var(--color-taupe);
 }
 
-.form__status {
-  font-size: var(--fs-sm);
-  color: var(--color-error);
-}
-
-.form__status:empty {
-  display: none;
-}
-
 .form-panel {
   position: relative;
   padding: clamp(1.25rem, 3vw, 2.5rem);
@@ -1009,53 +989,6 @@ select.field__input {
 
 .form-panel .field__input {
   background: var(--color-paper);
-}
-
-/* Success state (animated) */
-.form-success {
-  display: none;
-  text-align: center;
-  padding: clamp(2rem, 5vw, 3.5rem) 1rem;
-}
-
-.form-panel.is-sent .form {
-  display: none;
-}
-
-.form-panel.is-sent .form-success {
-  display: grid;
-  justify-items: center;
-  gap: 1rem;
-  animation: rise-in var(--dur-slow) var(--ease-out) both;
-}
-
-.form-success svg {
-  width: 72px;
-  height: 72px;
-  color: var(--color-forest);
-}
-
-.form-success svg circle,
-.form-success svg path {
-  stroke-dasharray: 160;
-  stroke-dashoffset: 160;
-}
-
-.form-panel.is-sent .form-success svg circle {
-  animation: draw 1s var(--ease-out) 0.15s forwards;
-}
-
-.form-panel.is-sent .form-success svg path {
-  animation: draw 0.7s var(--ease-out) 0.8s forwards;
-}
-
-.form-success h3 {
-  font-size: var(--fs-2xl);
-  color: var(--color-forest);
-}
-
-.form-success p {
-  color: var(--color-ink-soft);
 }
 
 /* --------------------------------------------------------------------------
@@ -1441,4 +1374,93 @@ select.field__input {
 
 .preloader.is-leaving {
   animation: curtain-up 0.6s var(--ease-in-out) forwards;
+}
+
+/* --------------------------------------------------------------------------
+   Toast — popup message (created by PF.toast() in js/form.js)
+   -------------------------------------------------------------------------- */
+.toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: var(--z-curtain);
+  display: grid;
+  gap: 0.6rem;
+  width: min(30rem, calc(100vw - 2rem));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.95rem 0.75rem 0.95rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-forest);
+  color: var(--color-on-dark);
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  transform: translateY(1rem) scale(0.98);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+  pointer-events: auto;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.toast--error {
+  background: var(--color-terracotta);
+}
+
+.toast__icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 0.1rem;
+  color: var(--color-gold-light);
+}
+
+.toast--error .toast__icon {
+  color: var(--color-on-dark);
+}
+
+.toast__icon svg,
+.toast__close svg {
+  width: 100%;
+  height: 100%;
+}
+
+.toast__text {
+  flex: 1;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.toast__close {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border-radius: 50%;
+  color: inherit;
+  opacity: 0.75;
+  transition: opacity var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.toast__close:hover,
+.toast__close:focus-visible {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transform: none;
+    transition: opacity 0.2s linear;
+  }
 }

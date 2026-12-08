@@ -169,11 +169,6 @@
           <a class="btn" href="#contact" data-magnetic>Check Your Date <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
           <a class="btn btn--ghost-light" href="#portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m10 8.8 5 3.2-5 3.2z"/></svg> Browse Weddings</a>
         </div>
-        <ul class="hero__features" role="list" data-reveal style="--d:.55s">
-          <li class="hero__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.2-1.8a1.5 1.5 0 0 1 1.25-.7h4.9a1.5 1.5 0 0 1 1.25.7L16.9 6h1.6A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.75" r="3.75"/></svg><strong>Photography</strong><span>Candid &amp; editorial</span></li>
-          <li class="hero__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5z"/></svg><strong>Films</strong><span>Cinematic stories</span></li>
-          <li class="hero__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v14H6.5A1.5 1.5 0 0 0 5 18.5z"/><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H19"/><path d="M12 7.8c-.9-1.1-3-.6-3 1 0 1.7 3 3.4 3 3.4s3-1.7 3-3.4c0-1.6-2.1-2.1-3-1z"/></svg><strong>Albums</strong><span>Heirloom prints</span></li>
-        </ul>
       </div>
 
       <div class="hero__counter" role="group" aria-label="Choose slide">
@@ -1038,55 +1033,45 @@
             <div class="form-panel" data-form-panel data-reveal>
               <!--
                 ==================================================================
-                NO BACKEND YET — this form validates and shows a success message,
-                but does not send anywhere. To receive enquiries:
+                ENQUIRIES ARE EMAILED VIA FormSubmit (https://formsubmit.co) —
+                free, no account, works on GitHub Pages.
 
-                OPTION A — Formspree (https://formspree.io) — works on GitHub Pages
-                  1. Create a form and copy its endpoint.
-                  2. Change the <form> below to:
-                       action="https://formspree.io/f/YOUR_FORM_ID" method="POST"
-                  3. In js/form.js set USE_REMOTE = true (submits via fetch and
-                     keeps the animated success state).
+                RECEIVING INBOX = the address at the end of the action URL below
+                (paappansframes@gmail.com).
 
-                OPTION B — Netlify Forms (only when hosted on Netlify)
-                  1. Add  data-netlify="true"  to the <form> (name="enquiry" is set).
-                  2. Add  <input type="hidden" name="form-name" value="enquiry">
-                  3. In js/form.js set USE_REMOTE = true.
+                ONE-TIME ACTIVATION: the first enquiry sent to a new address is
+                not delivered — FormSubmit emails that inbox an "Activate Form"
+                link instead. Click it once; after that every enquiry arrives.
                 ==================================================================
               -->
-              <form class="form" action="#" method="post" name="enquiry" data-validate>
+              <form class="form" action="https://formsubmit.co/ajax/paappansframes@gmail.com" method="post" name="enquiry" data-validate>
+                <!-- FormSubmit settings: subject, table layout, no captcha page -->
+                <input type="hidden" name="_subject" value="New wedding enquiry — Paappans Frames website">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                <!-- Spam trap: hidden from people; bots that fill it are rejected -->
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
                 <div class="field">
-                  <input class="field__input" id="c-name" name="name" type="text" placeholder=" " autocomplete="name" required aria-describedby="c-name-error">
+                  <input class="field__input" id="c-name" name="name" type="text" placeholder=" " autocomplete="name" required>
                   <label class="field__label" for="c-name">Your name <abbr title="required">*</abbr></label>
-                  <p class="field__error" id="c-name-error"></p>
                 </div>
                 <div class="form__row">
                 <div class="field">
-                  <input class="field__input" id="c-email" name="email" type="email" placeholder=" " autocomplete="email" required aria-describedby="c-email-error">
+                  <input class="field__input" id="c-email" name="email" type="email" placeholder=" " autocomplete="email" required>
                   <label class="field__label" for="c-email">Email address <abbr title="required">*</abbr></label>
-                  <p class="field__error" id="c-email-error"></p>
                 </div>
                 <div class="field">
-                  <input class="field__input" id="c-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" required pattern="^\+?[0-9\s\-\(\)]{8,18}$" title="Phone number, e.g. +91 98765 43210" aria-describedby="c-phone-error">
+                  <input class="field__input" id="c-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" required pattern="^\+?[0-9\s\-\(\)]{8,18}$">
                   <label class="field__label" for="c-phone">Phone / WhatsApp <abbr title="required">*</abbr></label>
-                  <p class="field__error" id="c-phone-error"></p>
                 </div>
                 </div>
                 <div class="field">
-                  <textarea class="field__input" id="c-message" name="message" placeholder=" " rows="5" aria-describedby="c-message-error"></textarea>
+                  <textarea class="field__input" id="c-message" name="message" placeholder=" " rows="5"></textarea>
                   <label class="field__label" for="c-message">Tell us about your celebration (optional)</label>
-                  <p class="field__error" id="c-message-error"></p>
                 </div>
                 <p class="form__note">Fields marked <abbr title="required">*</abbr> are required. We’ll only use your details to reply to your enquiry.</p>
-                <p class="form__status" data-form-status role="alert"></p>
                 <div><button class="btn" type="submit" data-magnetic>Send Enquiry <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div>
               </form>
-              <div class="form-success" tabindex="-1" data-form-success>
-                <svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="36" cy="36" r="34" pathLength="160"/><path d="m24 37 8 8 16-17" pathLength="160" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <h3>Thank you!</h3>
-                <p>Your enquiry has reached us. We’ll reply within 24 hours — keep an eye on your inbox and WhatsApp.</p>
-                <button class="link-arrow" type="button" data-form-reset>Send another enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
-              </div>
             </div>
           </div>
 
@@ -1247,7 +1232,7 @@
           <h2>Visit &amp; contact</h2>
           <!-- PLACEHOLDER contact details: replace with the studio's real details -->
           <address class="footer-contact">
-            <p><span>Studio</span><a href="https://share.google/GR0USzXesIcDzinJg" target="_blank" rel="noopener">Poothrikka, Kolenchery, Ernakulam, Kerala 682308 <span class="visually-hidden">(opens Google Maps in a new tab)</span></a></p>
+            <p><span>Studio</span><a href="https://share.google/GR0USzXesIcDzinJg" target="_blank" rel="noopener">Poothrikka, Kolenchery, Ernakulam, Kerala&nbsp;682308 <span class="visually-hidden">(opens Google Maps in a new tab)</span></a></p>
             <p><span>Call</span><a href="tel:+918156898478">+91 81568 98478</a></p>
             <p><span>Email</span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=paappansframes@gmail.com" target="_blank" rel="noopener">paappansframes@gmail.com <span class="visually-hidden">(opens Gmail in a new tab)</span></a></p>
           </address>
