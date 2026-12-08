@@ -1,0 +1,119 @@
+/* ==========================================================================
+   BRAND TOKENS — Paappans Frames
+   --------------------------------------------------------------------------
+   This is the ONE file to edit when rebranding. Colours, fonts, type scale,
+   spacing, radii, shadows and motion all live here. Every other stylesheet
+   reads from these custom properties.
+
+   To change fonts: update the Google Fonts <link> in each HTML <head>
+   (search for "fonts.googleapis.com") and the three --font-* values below.
+   ========================================================================== */
+
+:root {
+  /* ---------- Colour: surfaces ---------- */
+  --color-ivory: #f7f1e8;          /* main page background */
+  --color-cream: #efe5d6;          /* alternate section background */
+  --color-blush: #f2e4da;          /* soft highlight / cards */
+  --color-paper: #fffaf3;          /* card / input surface */
+  --color-sage: #dfe5d5;           /* form panels, soft green surface */
+
+  /* ---------- Colour: brand ---------- */
+  --color-forest: #1f3a2c;         /* primary dark band (green) */
+  --color-forest-deep: #162a20;    /* footer / deepest green */
+  --color-forest-soft: #2c4a39;    /* hover / borders on dark */
+  --color-terracotta: #9c5139;     /* accent: buttons, italic display words (AA on ivory) */
+  --color-terracotta-soft: #b06a50;/* testimonial band, hover states */
+  --color-gold: #b89b72;           /* champagne hairlines, ornaments */
+  --color-gold-light: #d9c4a2;     /* accents on dark backgrounds */
+
+  /* ---------- Colour: text ---------- */
+  --color-ink: #1d2520;            /* body text on light */
+  --color-ink-soft: #3d4740;       /* secondary text on light */
+  --color-taupe: #6b6158;          /* muted text / labels (AA on ivory) */
+  --color-on-dark: #f5efe4;        /* text on forest / terracotta */
+  --color-on-dark-muted: #c9c3b6;  /* secondary text on dark (AA on forest) */
+
+  /* ---------- Colour: lines & states ---------- */
+  --color-line: rgba(31, 58, 44, 0.16);       /* hairline on light */
+  --color-line-strong: rgba(31, 58, 44, 0.32);
+  --color-line-dark: rgba(245, 239, 228, 0.2); /* hairline on dark */
+  --color-focus: #9c5139;
+  --color-error: #a23b2a;
+  --color-success: #2f5d43;
+  --color-overlay: rgba(18, 30, 23, 0.55);
+
+  /* ---------- Typography ---------- */
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Jost", "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-script: "Pinyon Script", "Great Vibes", cursive;
+
+  /* Fluid type scale (mobile → desktop) */
+  --fs-xs: 0.75rem;                                   /* 12px */
+  --fs-sm: 0.875rem;                                  /* 14px */
+  --fs-base: 1rem;                                    /* 16px */
+  --fs-md: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --fs-2xl: clamp(2rem, 1.55rem + 1.9vw, 3rem);
+  --fs-3xl: clamp(2.5rem, 1.8rem + 3vw, 4.25rem);
+  --fs-4xl: clamp(2.9rem, 1.9rem + 4.4vw, 5.75rem);
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  --lh-tight: 1.05;
+  --lh-snug: 1.2;
+  --lh-body: 1.75;
+
+  --tracking-label: 0.28em;        /* small uppercase labels */
+  --tracking-wide: 0.12em;
+
+  /* ---------- Spacing (8px rhythm) ---------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 6.5rem;
+  --section-pad: clamp(3rem, 2rem + 3.25vw, 5rem);  /* vertical padding of sections: 48px on phones → 80px on desktop */
+  --wave-h: clamp(24px, 3.2vw, 48px);               /* wavy edge of the coloured bands (and the space kept free for it) */
+
+  /* ---------- Layout ---------- */
+  --container: 1240px;
+  --container-narrow: 820px;
+  --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 3rem);
+  --header-h: 84px;
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --radius-arch: 999px 999px 18px 18px;           /* arched image tops */
+
+  /* ---------- Elevation ---------- */
+  --shadow-soft: 0 10px 30px -12px rgba(22, 42, 32, 0.22);
+  --shadow-lift: 0 24px 50px -20px rgba(22, 42, 32, 0.35);
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);      /* global signature easing */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.35s;
+  --dur-base: 0.6s;
+  --dur-slow: 0.9s;
+  --dur-slower: 1.2s;
+  --stagger: 0.1s;
+
+  /* ---------- Layers ---------- */
+  --z-header: 50;
+  --z-menu: 60;
+  --z-lightbox: 80;
+  --z-cursor: 90;
+  --z-curtain: 95;
+  --z-preloader: 100;
+}

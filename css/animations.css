@@ -1,0 +1,204 @@
+/* ==========================================================================
+   ANIMATIONS — keyframes, scroll-reveal states, reduced-motion rules
+   Only transform, opacity and clip-path are animated (GPU-friendly).
+
+   Reveal states only apply when <html> has the `.js` class (added inline in
+   <head>) and NOT `.no-anim` (failsafe added if animations.js never runs),
+   so content is always visible without JavaScript.
+   ========================================================================== */
+
+/* ---------- Keyframes ---------- */
+@keyframes ken-burns {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to   { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+}
+
+@keyframes ken-burns-alt {
+  from { transform: scale(1.12) translate3d(1.5%, 0, 0); }
+  to   { transform: scale(1.03) translate3d(0, 0, 0); }
+}
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes scroll-cue {
+  0%   { transform: translateY(-100%); }
+  55%  { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-100%, 0, 0); }
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fade-in {
+  to { opacity: 1; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes curtain-up {
+  from { clip-path: inset(0 0 0 0); }
+  to   { clip-path: inset(0 0 100% 0); }
+}
+
+@keyframes field-shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  75%      { transform: translateX(5px); }
+}
+
+/* ---------- Reveal: fade + rise (text, cards) ----------
+   Hidden state applies only until .is-visible; the reveal transition only
+   until .is-revealed (added by JS afterwards) so component hover effects
+   keep their own transitions. */
+.js:not(.no-anim) [data-reveal]:not(.is-revealed) {
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slower) var(--ease-out);
+  transition-delay: var(--d, 0s);
+}
+
+.js:not(.no-anim) [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+}
+
+.js:not(.no-anim) [data-reveal="fade"]:not(.is-visible) {
+  transform: none;
+}
+
+/* ---------- Reveal: clip-path mask wipe (images) ---------- */
+.js:not(.no-anim) [data-reveal-mask]:not(.is-revealed) {
+  transition: clip-path var(--dur-slower) var(--ease-out);
+  transition-delay: var(--d, 0s);
+}
+
+.js:not(.no-anim) [data-reveal-mask]:not(.is-visible) {
+  clip-path: inset(100% 0 0 0);
+}
+
+.js:not(.no-anim) [data-reveal-mask="left"]:not(.is-visible) {
+  clip-path: inset(0 100% 0 0);
+}
+
+.js:not(.no-anim) [data-reveal-mask="right"]:not(.is-visible) {
+  clip-path: inset(0 0 0 100%);
+}
+
+.js:not(.no-anim) [data-reveal-mask]:not(.is-revealed) img {
+  transition: transform 1.6s var(--ease-out);
+}
+
+.js:not(.no-anim) [data-reveal-mask]:not(.is-visible) img {
+  transform: scale(1.18);
+}
+
+/* Headings stay invisible for the split-second before they are split */
+.js:not(.no-anim) [data-split]:not(.is-split) {
+  opacity: 0;
+}
+
+/* Parallax images live inside masks; JS drives --py on the wrapper */
+[data-parallax] {
+  will-change: transform;
+}
+
+/* ---------- Reveal: headings line by line ---------- */
+.split-line {
+  display: block;
+  overflow: hidden;
+  /* room for descenders and italic overhang */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  padding-right: 0.06em;
+}
+
+.split-line__inner {
+  display: block;
+}
+
+.js:not(.no-anim) [data-split] .split-line__inner {
+  transform: translate3d(0, 108%, 0);
+  transition: transform var(--dur-slower) var(--ease-out);
+  transition-delay: calc(var(--d, 0s) + var(--line, 0) * 0.1s);
+}
+
+.js:not(.no-anim) [data-split].is-visible .split-line__inner {
+  transform: none;
+}
+
+/* Hero: entrance waits for the preloader to finish (html.is-ready) */
+.js:not(.no-anim):not(.is-ready) .hero [data-reveal].is-visible {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+}
+
+.js:not(.no-anim):not(.is-ready) .hero [data-split].is-visible .split-line__inner {
+  transform: translate3d(0, 108%, 0);
+}
+
+.js:not(.no-anim):not(.is-ready) .hero [data-reveal-mask].is-visible {
+  clip-path: inset(0 0 0 100%);
+}
+
+/* ---------- Reduced motion: show everything, stop big movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .preloader,
+.show-preloader .preloader,
+.cursor {
+    display: none !important;
+  }
+
+  .js [data-reveal],
+  .js [data-split],
+  .js [data-reveal-mask],
+  .js [data-reveal-mask] img,
+  .js [data-split] .split-line__inner,
+  [data-parallax] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .hero__slide.is-active img {
+    animation: none;
+  }
+
+  /* Marquee becomes a simple swipeable row */
+  .marquee {
+    overflow-x: auto;
+  }
+
+  .marquee__track {
+    animation: none;
+  }
+
+  .marquee__track[aria-hidden="true"] {
+    display: none;
+  }
+}
