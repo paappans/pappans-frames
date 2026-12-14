@@ -1331,7 +1331,7 @@ select.field__input {
 }
 
 /* --------------------------------------------------------------------------
-   Preloader (monogram draws itself, then a curtain wipe)
+   Preloader (logo mark wipes in left to right, then a curtain wipe)
    -------------------------------------------------------------------------- */
 .preloader {
   position: fixed;
@@ -1349,27 +1349,10 @@ select.field__input {
 }
 
 .preloader__mark {
-  width: 104px;
-  height: 104px;
-}
-
-.preloader__mark .draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 1s var(--ease-in-out) forwards;
-}
-
-.preloader__mark .draw--2 {
-  animation-delay: 0.25s;
-}
-
-.preloader__mark .draw--3 {
-  animation-delay: 0.4s;
-}
-
-.preloader__mark .fade {
-  opacity: 0;
-  animation: fade-in 0.5s var(--ease-out) 0.85s forwards;
+  width: 160px;
+  height: auto;
+  clip-path: inset(0 100% 0 0);
+  animation: logo-wipe 0.85s var(--ease-in-out) 0.05s forwards;
 }
 
 .preloader.is-leaving {

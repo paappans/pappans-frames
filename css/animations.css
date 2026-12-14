@@ -34,8 +34,8 @@
   to   { transform: translate3d(-100%, 0, 0); }
 }
 
-@keyframes draw {
-  to { stroke-dashoffset: 0; }
+@keyframes logo-wipe {
+  to { clip-path: inset(0 0 0 0); }
 }
 
 @keyframes fade-in {

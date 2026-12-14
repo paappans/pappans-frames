@@ -156,7 +156,7 @@
 }
 
 .brand__logo {
-  width: clamp(170px, 14vw + 90px, 230px);
+  width: clamp(190px, 10vw + 140px, 250px);
   height: auto;
   transition: opacity var(--dur-fast) var(--ease-out);
 }
@@ -1262,7 +1262,8 @@
 }
 
 .site-footer__brand img {
-  width: 230px;
+  width: 200px;
+  height: auto;
 }
 
 .site-footer__brand p {

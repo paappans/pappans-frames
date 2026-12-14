@@ -53,7 +53,7 @@ GitHub Pages can't receive form submissions itself, so the enquiry form emails t
 ├── index.html                  the whole site
 ├── assets/
 │   ├── images/                 all photos as WebP: pf-NN.webp (full size) + pf-NN-sm.webp (640px), og-image.jpg
-│   ├── logo/                   logo.svg (dark), logo-light.svg (footer), favicon.svg
+│   ├── logo/                   logo + favicon files (see Rebranding → Logo)
 │   └── icons/                  stand-alone copies of the SVG icons used inline in the page
 ├── css/
 │   ├── variables.css           ★ ALL brand tokens: colours, fonts, type scale, spacing, radii, easing
@@ -79,13 +79,16 @@ The original JPEGs were moved out of the site to `../pappans-frames-original-pho
 ## Rebranding checklist
 
 ### 1. Logo
-Replace the three files in `assets/logo/`, keeping the same file names:
+All logo files are in `assets/logo/`. Each is the brand logo recoloured to the site palette (forest `#1f3a2c`, cream `#f5efe4`) on a transparent background:
 
-- `logo.svg`: dark version, used in the header once you scroll and it turns ivory. The current file is 262 × 64. Any horizontal logo works, and the header sets its width in CSS (`.brand__logo` in `css/layout.css`).
-- `logo-light.svg`: light version, used in the header over the dark hero photo and in the footer.
-- `favicon.svg`: square browser-tab icon.
+- `logo.webp`: header logo, forest (side-by-side version: mark + "PAAPPANS FRAMES / WEDDING COMPANY"). Shown once you scroll and the header turns ivory. Its width is set in CSS (`.brand__logo` in `css/layout.css`).
+- `logo-light.webp`: the same in cream, shown in the header over the dark hero photo.
+- `logo-stacked-light.webp`: full stacked logo in cream, used in the footer.
+- `logo-stacked.webp`: full stacked logo in forest, used as the `logo` in the JSON-LD block (Google).
+- `mark.webp`: the mark alone in forest, used by the preloader (wipes in from left to right).
+- `favicon-48.png`, `apple-touch-icon.png`: browser-tab and home-screen icons (cream mark on forest). These stay PNG because not every browser accepts WebP icons.
 
-The **preloader monogram** that draws itself is inline SVG near the top of `index.html` (`<div class="preloader">`). Replace its `<path d="…">` values with your new monogram's paths, or delete the block to switch the preloader off.
+To change the logo again, replace these files keeping the same names and pixel ratios, or update the `width`/`height` attributes in `index.html` to match.
 
 ### 2. Studio name
 Find and replace `Paappans Frames` in `index.html`. Also check:
@@ -154,7 +157,7 @@ The footer newsletter field is front-end only (`main.js`, "Newsletter"). Connect
 
 ## Editing photos and content
 
-- **Add a portfolio photo:** make the two WebP files (below), then copy an existing `<a class="masonry__item">` block in the Portfolio section. Set `href` (the full-size WebP), `data-category` (space-separated: `weddings pre-wedding candid portraits`), `data-caption`, and the `<img>` `width`/`height`/`alt`. The layout is calculated from `width`/`height`, so keep those accurate.
+- **Add a portfolio photo:** make the two WebP files (below), then copy an existing `<a class="masonry__item">` block in the Portfolio section. Set `href` (the full-size WebP), `data-category` (space-separated: `weddings pre-wedding candid portraits`), and the `<img>` `width`/`height`/`alt`. The layout is calculated from `width`/`height`, so keep those accurate. Captions are switched off on purpose (the names and places were not correct); to show one, add `data-caption="…"` (lightbox) and a `<span class="masonry__cap" aria-hidden="true">…</span>` (hover).
 - **Photos per "Show more" click:** `pageSize()` in `js/gallery.js` (12 on tablet and desktop, 8 on mobile).
 - **Make the WebP files** for a new photo with ffmpeg (or any image tool such as squoosh.app):
   ```bash
