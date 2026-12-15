@@ -2,9 +2,9 @@
    FORMS — validation + sending, with every message shown as a popup toast
    (no inline messages; invalid fields just get a red outline).
 
-   Enquiries are POSTed with fetch to the form's action: FormSubmit's AJAX
-   endpoint, https://formsubmit.co/ajax/<inbox>. The inbox at the end of that
-   URL (in index.html) receives the email.
+   Enquiries are POSTed with fetch to the form's action: Web3Forms,
+   https://api.web3forms.com/submit. The hidden "access_key" field in
+   index.html decides which inbox receives the email.
    Set USE_REMOTE = false to demo the form without sending anything.
    ========================================================================== */
 (function () {
@@ -133,8 +133,16 @@
       }
 
       // Honeypot filled → a bot; pretend it worked, send nothing
-      var honey = form.querySelector('[name="_honey"]');
-      if (honey && honey.value) { form.reset(); return; }
+      var honey = form.querySelector('[name="botcheck"]');
+      if (honey && honey.checked) { form.reset(); return; }
+
+      // Access key not pasted in yet: say so instead of failing with a vague error
+      var key = form.querySelector('[name="access_key"]');
+      if (USE_REMOTE && key && /^YOUR_/.test(key.value)) {
+        if (window.console) console.warn('Enquiry form: add the Web3Forms access key in index.html');
+        toast('This form isn’t connected yet. Please message us on WhatsApp or email paappansframes@gmail.com.', 'error');
+        return;
+      }
 
       // Sending state
       sending = true;
@@ -182,13 +190,9 @@
         .then(function (res) {
           return res.json().catch(function () { return null; }).then(function (data) {
             clearTimeout(timer);
-            // FormSubmit replies { success: "true" | "false", message }
+            // Web3Forms replies { success: true | false, message }
             if (res.ok && data && String(data.success) === 'true') {
               done();
-            } else if (data && /activat/i.test(data.message || '')) {
-              // First enquiry to a new inbox: FormSubmit sent an activation email
-              finish();
-              toast('Almost there: this form needs a one-time activation. Check the receiving inbox for FormSubmit’s “Activate Form” email, click it, then send again.', 'error');
             } else {
               fail((data && data.message) || 'HTTP ' + res.status);
             }
@@ -196,7 +200,7 @@
         })
         .catch(function (err) {
           clearTimeout(timer);
-          fail(err && err.name === 'AbortError' ? 'timed out' : 'network error — the form service may be down');
+          fail(err && err.name === 'AbortError' ? 'timed out' : 'network error: the form service may be unreachable');
         });
     });
   });

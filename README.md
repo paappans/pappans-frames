@@ -43,7 +43,17 @@ If either fails to load, the site still works. You'll get system fonts or normal
 3. Go to **Settings → Pages → Build and deployment**. Under **Source**, choose **Deploy from a branch**, select `main` and `/ (root)`, then click **Save**.
 4. The site goes live at `https://<username>.github.io/<repo>/`. Every path is relative, so it works at that address or on a custom domain.
 
-GitHub Pages can't receive form submissions itself, so the enquiry form emails through FormSubmit (see below).
+GitHub Pages can't receive form submissions itself, so the enquiry form emails through Web3Forms (see below).
+
+---
+
+## SEO and link previews
+
+- **Site address.** `index.html` (canonical, `og:*`, `twitter:*`, JSON-LD), `robots.txt` and `sitemap.xml` all use `https://www.paappansframes.com/`. If the site is served from another address, find and replace it in all three files. `robots.txt` and `sitemap.xml` only work at the root of a domain, so they do nothing on a `github.io/<repo>/` address.
+- **Link previews** (WhatsApp, Facebook, Instagram DMs, LinkedIn, X, iMessage) use `assets/images/og-image.jpg` (1200 × 630 JPEG, keep it under 300 KB for WhatsApp). To change it, replace the file and update `og:image:alt` / `twitter:image:alt`. Apps cache previews: after a change, re-scrape at the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) (this also refreshes WhatsApp and Instagram).
+- **Structured data** (JSON-LD in `<head>`): business, founder, services and the FAQ. If you edit the services or FAQ on the page, update the matching text there. Test with Google's [Rich Results Test](https://search.google.com/test/rich-results).
+- **After launch:** add the site to [Google Search Console](https://search.google.com/search-console), submit `sitemap.xml`, and link the website from the studio's Google Business Profile and Instagram bio. Those two steps matter more for local search than anything on the page.
+- `sitemap.xml` lists the photos for Google Images. If you add or remove photos, update it (or bump `<lastmod>`).
 
 ---
 
@@ -51,6 +61,7 @@ GitHub Pages can't receive form submissions itself, so the enquiry form emails t
 
 ```
 ├── index.html                  the whole site
+├── robots.txt, sitemap.xml     for search engines (see SEO and link previews)
 ├── assets/
 │   ├── images/                 all photos as WebP: pf-NN.webp (full size) + pf-NN-sm.webp (640px), og-image.jpg
 │   ├── logo/                   logo + favicon files (see Rebranding → Logo)
@@ -134,7 +145,7 @@ All of these are realistic but invented, so check or replace them before launch:
 
 - couple names, venues and dates
 - testimonials
-- counters (650+ celebrations, 9 years, …)
+- counters (2,000+ events, 11 years, 70+ destinations, 950+ couples)
 - FAQ answers
 
 The founder section (Eldho Joseph) uses real copy and photo (`assets/images/founder-eldho*.webp`).
@@ -143,12 +154,13 @@ The founder section (Eldho Joseph) uses real copy and photo (`assets/images/foun
 
 ## Connecting the enquiry form
 
-The form (name, email, phone required; message optional) is emailed through [FormSubmit](https://formsubmit.co): free, no account, works on GitHub Pages. `js/form.js` POSTs it with `fetch`. Every message is a popup toast, with no inline text: validation errors, "Thank you", and send failures. Invalid fields also get a red outline.
+The form (name, email, phone required; message optional) is emailed through [Web3Forms](https://web3forms.com): free (250 enquiries a month), works on GitHub Pages. `js/form.js` POSTs it with `fetch`. Every message is a popup toast, with no inline text: validation errors, "Thank you", and send failures. Invalid fields also get a red outline.
 
-- **Which inbox:** the address at the end of the form's `action` (`https://formsubmit.co/ajax/ADDRESS`). It's currently `paappansframes@gmail.com`.
-- **Activation:** the first enquiry sent to a new address isn't delivered. FormSubmit emails that inbox an "Activate Form" link instead, and the site shows a toast saying so. Click the link once, and from then on every enquiry arrives.
+- **Which inbox:** the one the access key was created for. The key goes in the hidden `access_key` field inside the form in `index.html` (it starts as the placeholder `YOUR_WEB3FORMS_ACCESS_KEY`).
+- **Getting the key:** open [web3forms.com](https://web3forms.com), enter `paappansframes@gmail.com`, click "Create Access Key", and copy the key from the email Web3Forms sends. The key is safe to have in the page: it can only send to that inbox.
+- Until the key is added, pressing Send shows a toast asking visitors to use WhatsApp or email instead.
 - Set `USE_REMOTE = false` in `js/form.js` to demo the form without sending.
-- FormSubmit's server was down (Cloudflare 521) on 2026-12-08. While it's down, visitors get the error toast pointing them to WhatsApp. [Web3Forms](https://web3forms.com) is a drop-in alternative if that keeps happening.
+- Switched from FormSubmit on 2026-12-14 because formsubmit.co kept going down (Cloudflare 521 on 2026-12-08, 522 on 2026-12-14).
 - `PF.toast('Message', 'success' | 'error')` can show the same popup from any script.
 
 The footer newsletter field is front-end only (`main.js`, "Newsletter"). Connect it to Mailchimp, Brevo or similar the same way.

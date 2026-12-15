@@ -1,0 +1,5 @@
+# Paappans Frames — https://www.paappansframes.com/
+User-agent: *
+Allow: /
+
+Sitemap: https://www.paappansframes.com/sitemap.xml
