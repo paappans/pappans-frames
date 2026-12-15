@@ -4,24 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paappans Frames — Kerala Wedding Photography &amp; Cinematic Films</title>
-  <meta name="description" content="Paappans Frames is a Kerala wedding photography and film studio. Candid, cinematic and timeless coverage of weddings, engagements and pre-wedding shoots — see our portfolio and check your date.">
+  <meta name="description" content="Candid, cinematic wedding photography and films from Kolenchery, Ernakulam. Weddings, engagements and pre-wedding shoots across Kerala and India.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Paappans Frames Wedding Company">
   <meta name="theme-color" content="#1f3a2c">
-  <!-- PLACEHOLDER domain: update canonical + og:url + og:image when the site goes live -->
-  <link rel="canonical" href="https://www.paappansframes.com/">
+  <meta name="geo.region" content="IN-KL">
+  <meta name="geo.placename" content="Kolenchery, Ernakulam, Kerala">
 
-  <!-- Open Graph / social sharing -->
+  <!-- SITE URL: every absolute URL below (canonical, og:*, twitter:*, JSON-LD),
+       robots.txt and sitemap.xml use https://www.paappansframes.com/ —
+       replace them all if the site is served from another address. -->
+  <link rel="canonical" href="https://www.paappansframes.com/">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+  <!-- Open Graph: link previews on WhatsApp, Facebook, Instagram, LinkedIn, iMessage, Telegram, Slack -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Paappans Frames">
   <meta property="og:title" content="Paappans Frames — Kerala Wedding Photography &amp; Cinematic Films">
-  <meta property="og:description" content="Paappans Frames is a Kerala wedding photography and film studio. Candid, cinematic and timeless coverage of weddings, engagements and pre-wedding shoots — see our portfolio and check your date.">
+  <meta property="og:description" content="Candid, cinematic wedding photography and films from Kerala. See our stories and check your date.">
   <meta property="og:url" content="https://www.paappansframes.com/">
   <meta property="og:image" content="https://www.paappansframes.com/assets/images/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://www.paappansframes.com/assets/images/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A Kerala bride in a maroon saree and her groom share a quiet moment beneath marigold garlands">
   <meta property="og:locale" content="en_IN">
-  <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <!-- X / Twitter card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Paappans Frames — Kerala Wedding Photography &amp; Cinematic Films">
+  <meta name="twitter:description" content="Candid, cinematic wedding photography and films from Kerala. See our stories and check your date.">
+  <meta name="twitter:image" content="https://www.paappansframes.com/assets/images/og-image.jpg">
+  <meta name="twitter:image:alt" content="A Kerala bride in a maroon saree and her groom share a quiet moment beneath marigold garlands">
+
+  <link rel="icon" href="assets/logo/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png" sizes="180x180">
 
   <!-- Fonts (Google Fonts, display=swap). Change families here + in css/variables.css -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,49 +74,129 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "additionalType": "https://schema.org/ProfessionalService",
-    "name": "Paappans Frames",
-    "alternateName": "Paappans Frames Wedding Company",
-    "description": "Kerala wedding photography and cinematic wedding films — candid, traditional and pre-wedding shoots across Kerala and beyond.",
-    "url": "https://www.paappansframes.com/",
-    "image": "https://www.paappansframes.com/assets/images/og-image.jpg",
-    "logo": "https://www.paappansframes.com/assets/logo/logo.svg",
-    "telephone": "+91-81568-98478",
-    "email": "paappansframes@gmail.com",
-    "priceRange": "₹₹₹",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Poothrikka",
-      "addressLocality": "Kolenchery",
-      "addressRegion": "Kerala",
-      "postalCode": "682308",
-      "addressCountry": "IN"
-    },
-    "hasMap": "https://share.google/GR0USzXesIcDzinJg",
-    "areaServed": ["Kerala", "India"],
-    "sameAs": ["https://www.instagram.com/paappans_frames_/"]
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.paappansframes.com/#website",
+        "url": "https://www.paappansframes.com/",
+        "name": "Paappans Frames",
+        "alternateName": "Paappans Frames Wedding Company",
+        "inLanguage": "en-IN",
+        "publisher": { "@id": "https://www.paappansframes.com/#business" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.paappansframes.com/#webpage",
+        "url": "https://www.paappansframes.com/",
+        "name": "Paappans Frames — Kerala Wedding Photography & Cinematic Films",
+        "description": "Candid, cinematic wedding photography and films from Kolenchery, Ernakulam. Weddings, engagements and pre-wedding shoots across Kerala and India.",
+        "inLanguage": "en-IN",
+        "isPartOf": { "@id": "https://www.paappansframes.com/#website" },
+        "about": { "@id": "https://www.paappansframes.com/#business" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://www.paappansframes.com/assets/images/og-image.jpg",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      {
+        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@id": "https://www.paappansframes.com/#business",
+        "name": "Paappans Frames",
+        "alternateName": "Paappans Frames Wedding Company",
+        "description": "Kerala wedding photography and cinematic wedding films — candid, traditional and pre-wedding shoots across Kerala and beyond.",
+        "slogan": "Every love story, framed in light.",
+        "url": "https://www.paappansframes.com/",
+        "image": [
+          "https://www.paappansframes.com/assets/images/og-image.jpg",
+          "https://www.paappansframes.com/assets/images/pf-47.webp",
+          "https://www.paappansframes.com/assets/images/pf-40.webp",
+          "https://www.paappansframes.com/assets/images/pf-46.webp"
+        ],
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.paappansframes.com/assets/logo/logo-stacked.webp"
+        },
+        "telephone": "+91-81568-98478",
+        "email": "paappansframes@gmail.com",
+        "priceRange": "₹₹₹",
+        "currenciesAccepted": "INR",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Poothrikka",
+          "addressLocality": "Kolenchery",
+          "addressRegion": "Kerala",
+          "postalCode": "682308",
+          "addressCountry": "IN"
+        },
+        "hasMap": "https://share.google/GR0USzXesIcDzinJg",
+        "areaServed": [
+          { "@type": "State", "name": "Kerala" },
+          { "@type": "Country", "name": "India" }
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+91-81568-98478",
+          "email": "paappansframes@gmail.com",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Malayalam"]
+        },
+        "founder": { "@id": "https://www.paappansframes.com/#founder" },
+        "knowsAbout": ["Wedding photography", "Candid wedding photography", "Wedding videography", "Cinematic wedding films", "Pre-wedding shoots", "Engagement photography", "Wedding albums", "Kerala Hindu weddings", "Kerala Christian weddings", "Kerala Muslim weddings"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Wedding photography and film services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Wedding Photography", "description": "Candid, traditional and editorial coverage of every ritual." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cinematic Wedding Films", "description": "Story-driven films with the emotion, rhythm and sound of your day." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pre-wedding Shoots", "description": "Relaxed sessions in places that feel like the two of you." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Heirloom Albums", "description": "Handcrafted fine-art albums, printed to last generations." } }
+          ]
+        },
+        "sameAs": ["https://www.instagram.com/paappans_frames_/"]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.paappansframes.com/#founder",
+        "name": "Eldho Joseph",
+        "alternateName": "Eldho Paappan",
+        "jobTitle": "Founder & lead photographer",
+        "image": "https://www.paappansframes.com/assets/images/founder-eldho.webp",
+        "worksFor": { "@id": "https://www.paappansframes.com/#business" },
+        "homeLocation": { "@type": "Place", "name": "Kolenchery, Ernakulam, Kerala" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.paappansframes.com/#faq",
+        "isPartOf": { "@id": "https://www.paappansframes.com/#webpage" },
+        "mainEntity": [
+          { "@type": "Question", "name": "How far in advance should we book?", "acceptedAnswer": { "@type": "Answer", "text": "Most couples book 6 to 10 months ahead, and peak-season dates (August to February) go quickly. If your date is sooner, ask anyway — we keep a few dates open for late planners." } },
+          { "@type": "Question", "name": "Do you travel outside Kerala?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We regularly cover weddings across India and abroad. Travel and stay are added at cost, and we will always suggest the most practical plan." } },
+          { "@type": "Question", "name": "How much is the advance, and how do payments work?", "acceptedAnswer": { "@type": "Answer", "text": "A 30% advance confirms your date. The second instalment is due a week before the wedding, and the balance on delivery of your gallery." } },
+          { "@type": "Question", "name": "When will we receive our photographs and film?", "acceptedAnswer": { "@type": "Answer", "text": "You will receive a sneak peek within 72 hours. The full gallery follows in 3–4 weeks, films in 6–8 weeks, and albums about 3 weeks after you approve the design." } },
+          { "@type": "Question", "name": "What happens if it rains?", "acceptedAnswer": { "@type": "Answer", "text": "This is Kerala — we plan for it! We carry clear umbrellas and lighting, scout covered spots in advance, and some of our favourite pictures were made in the monsoon." } },
+          { "@type": "Question", "name": "Do you cover Hindu, Christian and Muslim ceremonies?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. We have photographed hundreds of ceremonies across traditions and take time to understand your rituals and timings before the day." } },
+          { "@type": "Question", "name": "Can you tailor the coverage to our wedding?", "acceptedAnswer": { "@type": "Answer", "text": "Of course. Every wedding is different — we can add events, include a pre-wedding shoot, swap the album for a second film, or create something entirely your own." } },
+          { "@type": "Question", "name": "Will we get the unedited (RAW) files?", "acceptedAnswer": { "@type": "Answer", "text": "We deliver every photograph that tells your story, fully edited. RAW files are not included, as editing is part of our craft." } }
+        ]
+      }
+    ]
   }
   </script>
 </head>
 <body class="page-home header-on-dark">
   <div class="preloader" aria-hidden="true">
-    <svg class="preloader__mark" viewBox="0 0 64 64" fill="none" stroke="currentColor">
-      <circle class="draw" cx="32" cy="32" r="30.5" stroke-width=".7" pathLength="1" transform="rotate(-90 32 32)"/>
-      <circle class="draw draw--2" cx="32" cy="32" r="27" stroke-width=".4" pathLength="1" transform="rotate(90 32 32)"/>
-      <path class="draw draw--3" d="M23.75 25.64L23.75 39.35Q23.75 40.25 23.98 40.71Q24.20 41.18 24.92 41.36Q25.64 41.54 27.08 41.54Q27.17 41.54 27.17 41.72Q27.17 41.90 27.08 41.90Q26.12 41.90 25 41.87Q23.87 41.84 22.55 41.84Q21.56 41.84 20.61 41.87Q19.67 41.90 18.92 41.90Q18.86 41.90 18.86 41.72Q18.86 41.54 18.92 41.54Q19.97 41.54 20.50 41.39Q21.02 41.24 21.18 40.79Q21.35 40.34 21.35 39.47L21.35 25.58Q21.35 24.71 21.18 24.27Q21.02 23.84 20.50 23.68Q19.97 23.51 18.92 23.51Q18.86 23.51 18.86 23.33Q18.86 23.15 18.92 23.15Q19.67 23.15 20.60 23.20Q21.53 23.24 22.52 23.24Q23.30 23.24 24.43 23.15Q25.55 23.06 26.69 23.06Q28.43 23.06 29.82 23.57Q31.22 24.08 32.06 25.16Q32.90 26.24 32.93 27.98Q32.93 29.54 32.36 30.68Q31.79 31.82 30.81 32.57Q29.84 33.32 28.66 33.68Q27.47 34.04 26.33 34.04Q25.97 34.04 25.59 34.01Q25.22 33.98 24.89 33.89Q24.77 33.86 24.83 33.65Q24.86 33.50 24.92 33.50Q24.92 33.50 24.95 33.50Q25.22 33.56 25.50 33.59Q25.79 33.62 26 33.62Q27.14 33.62 28.10 33.08Q29.06 32.54 29.66 31.41Q30.26 30.29 30.26 28.61Q30.26 26.99 29.70 25.88Q29.15 24.77 28.16 24.17Q27.17 23.57 25.88 23.57Q25.04 23.57 24.57 23.69Q24.11 23.81 23.93 24.26Q23.75 24.71 23.75 25.64" stroke-width=".35" pathLength="1"/>
-      <path class="draw draw--3" d="M32.15 41.90Q32.06 41.90 32.06 41.72Q32.06 41.54 32.15 41.54Q33.05 41.54 33.52 41.39Q33.98 41.24 34.22 40.79Q34.46 40.34 34.61 39.47L37.04 25.58Q37.28 24.32 36.98 23.91Q36.68 23.51 35.36 23.51Q35.27 23.51 35.27 23.33Q35.27 23.15 35.36 23.15L46.97 23.15Q47.06 23.15 47.12 23.21Q47.18 23.27 47.12 23.42Q47.06 23.96 46.94 24.70Q46.82 25.43 46.72 26.12Q46.61 26.81 46.55 27.23Q46.52 27.35 46.34 27.32Q46.19 27.29 46.19 27.23Q46.19 27.23 46.19 27.20Q46.28 25.61 45.53 24.63Q44.78 23.66 43.40 23.66L41.54 23.66Q40.64 23.66 40.18 23.81Q39.71 23.96 39.52 24.36Q39.32 24.77 39.14 25.61L38 32.15L41.54 32.15Q42.77 32.15 43.39 31.64Q44 31.13 44.21 29.99Q44.24 29.84 44.42 29.87Q44.54 29.90 44.57 29.96Q44.57 29.99 44.57 30.02Q44.45 30.92 44.35 31.43Q44.24 31.94 44.12 32.51Q44 33.20 43.91 33.89Q43.82 34.58 43.67 35.39Q43.64 35.51 43.46 35.48Q43.34 35.48 43.31 35.42Q43.31 35.39 43.31 35.36Q43.55 34.04 43.07 33.44Q42.59 32.84 41.33 32.84L37.88 32.84L36.74 39.35Q36.59 40.25 36.71 40.71Q36.83 41.18 37.48 41.36Q38.12 41.54 39.50 41.54Q39.56 41.54 39.56 41.72Q39.56 41.90 39.50 41.90Q38.78 41.90 37.73 41.87Q36.68 41.84 35.21 41.84Q34.37 41.84 33.58 41.87Q32.78 41.90 32.15 41.90" stroke-width=".35" pathLength="1"/>
-      <path class="fade" d="M23.75 25.64L23.75 39.35Q23.75 40.25 23.98 40.71Q24.20 41.18 24.92 41.36Q25.64 41.54 27.08 41.54Q27.17 41.54 27.17 41.72Q27.17 41.90 27.08 41.90Q26.12 41.90 25 41.87Q23.87 41.84 22.55 41.84Q21.56 41.84 20.61 41.87Q19.67 41.90 18.92 41.90Q18.86 41.90 18.86 41.72Q18.86 41.54 18.92 41.54Q19.97 41.54 20.50 41.39Q21.02 41.24 21.18 40.79Q21.35 40.34 21.35 39.47L21.35 25.58Q21.35 24.71 21.18 24.27Q21.02 23.84 20.50 23.68Q19.97 23.51 18.92 23.51Q18.86 23.51 18.86 23.33Q18.86 23.15 18.92 23.15Q19.67 23.15 20.60 23.20Q21.53 23.24 22.52 23.24Q23.30 23.24 24.43 23.15Q25.55 23.06 26.69 23.06Q28.43 23.06 29.82 23.57Q31.22 24.08 32.06 25.16Q32.90 26.24 32.93 27.98Q32.93 29.54 32.36 30.68Q31.79 31.82 30.81 32.57Q29.84 33.32 28.66 33.68Q27.47 34.04 26.33 34.04Q25.97 34.04 25.59 34.01Q25.22 33.98 24.89 33.89Q24.77 33.86 24.83 33.65Q24.86 33.50 24.92 33.50Q24.92 33.50 24.95 33.50Q25.22 33.56 25.50 33.59Q25.79 33.62 26 33.62Q27.14 33.62 28.10 33.08Q29.06 32.54 29.66 31.41Q30.26 30.29 30.26 28.61Q30.26 26.99 29.70 25.88Q29.15 24.77 28.16 24.17Q27.17 23.57 25.88 23.57Q25.04 23.57 24.57 23.69Q24.11 23.81 23.93 24.26Q23.75 24.71 23.75 25.64" fill="currentColor" stroke="none"/>
-      <path class="fade" d="M32.15 41.90Q32.06 41.90 32.06 41.72Q32.06 41.54 32.15 41.54Q33.05 41.54 33.52 41.39Q33.98 41.24 34.22 40.79Q34.46 40.34 34.61 39.47L37.04 25.58Q37.28 24.32 36.98 23.91Q36.68 23.51 35.36 23.51Q35.27 23.51 35.27 23.33Q35.27 23.15 35.36 23.15L46.97 23.15Q47.06 23.15 47.12 23.21Q47.18 23.27 47.12 23.42Q47.06 23.96 46.94 24.70Q46.82 25.43 46.72 26.12Q46.61 26.81 46.55 27.23Q46.52 27.35 46.34 27.32Q46.19 27.29 46.19 27.23Q46.19 27.23 46.19 27.20Q46.28 25.61 45.53 24.63Q44.78 23.66 43.40 23.66L41.54 23.66Q40.64 23.66 40.18 23.81Q39.71 23.96 39.52 24.36Q39.32 24.77 39.14 25.61L38 32.15L41.54 32.15Q42.77 32.15 43.39 31.64Q44 31.13 44.21 29.99Q44.24 29.84 44.42 29.87Q44.54 29.90 44.57 29.96Q44.57 29.99 44.57 30.02Q44.45 30.92 44.35 31.43Q44.24 31.94 44.12 32.51Q44 33.20 43.91 33.89Q43.82 34.58 43.67 35.39Q43.64 35.51 43.46 35.48Q43.34 35.48 43.31 35.42Q43.31 35.39 43.31 35.36Q43.55 34.04 43.07 33.44Q42.59 32.84 41.33 32.84L37.88 32.84L36.74 39.35Q36.59 40.25 36.71 40.71Q36.83 41.18 37.48 41.36Q38.12 41.54 39.50 41.54Q39.56 41.54 39.56 41.72Q39.56 41.90 39.50 41.90Q38.78 41.90 37.73 41.87Q36.68 41.84 35.21 41.84Q34.37 41.84 33.58 41.87Q32.78 41.90 32.15 41.90" fill="currentColor" stroke="none"/>
-    </svg>
+    <img class="preloader__mark" src="assets/logo/mark.webp" width="480" height="335" alt="" decoding="async">
   </div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" data-header>
     <div class="container site-header__inner">
       <a class="brand" href="#top" aria-label="Paappans Frames — back to top">
-        <img class="brand__logo brand__logo--dark" src="assets/logo/logo.svg" width="262" height="64" alt="">
-        <img class="brand__logo brand__logo--light" src="assets/logo/logo-light.svg" width="262" height="64" alt="">
+        <img class="brand__logo brand__logo--dark" src="assets/logo/logo.webp" width="780" height="174" alt="">
+        <img class="brand__logo brand__logo--light" src="assets/logo/logo-light.webp" width="780" height="174" alt="">
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -215,7 +313,7 @@
             <p class="label" data-reveal>Our story</p>
             <h2 id="story-title" data-split>Storytellers with a <em>Kerala</em> heart.</h2>
             <p data-reveal style="--d:.2s">Paappans Frames is a Kerala-born wedding photography and film studio. We believe the most beautiful pictures are rarely posed — they are the glances, the laughter and the quiet tears that happen when nobody is looking.</p>
-            <p data-reveal style="--d:.3s">From temple mornings in Guruvayur to church bells in Kottayam and misty hills in Munnar, we have spent nine seasons learning how light, ritual and family come together on a wedding day.</p>
+            <p data-reveal style="--d:.3s">From temple mornings in Guruvayur to church bells in Kottayam and misty hills in Munnar, we have spent eleven seasons learning how light, ritual and family come together on a wedding day.</p>
             <span class="story__signature script" data-reveal style="--d:.4s" aria-hidden="true">with love, Paappans</span>
             <a class="link-arrow" href="#team" data-reveal style="--d:.5s">Meet the founder <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
           </div>
@@ -265,19 +363,19 @@
         <div class="container">
           <ul class="counters__grid" role="list">
             <li class="counter" data-reveal style="--d:0.00s">
-              <span class="counter__value"><span data-count="650">650</span><sup>+</sup></span>
-              <span class="counter__label">Celebrations captured</span>
+              <span class="counter__value"><span data-count="2000">2,000</span><sup>+</sup></span>
+              <span class="counter__label">Events captured</span>
             </li>
             <li class="counter" data-reveal style="--d:0.10s">
-              <span class="counter__value"><span data-count="9">9</span></span>
+              <span class="counter__value"><span data-count="11">11</span></span>
               <span class="counter__label">Years behind the lens</span>
             </li>
             <li class="counter" data-reveal style="--d:0.20s">
-              <span class="counter__value"><span data-count="35">35</span><sup>+</sup></span>
-              <span class="counter__label">Cities &amp; destinations</span>
+              <span class="counter__value"><span data-count="70">70</span><sup>+</sup></span>
+              <span class="counter__label">Destinations across India</span>
             </li>
             <li class="counter" data-reveal style="--d:0.30s">
-              <span class="counter__value"><span data-count="420">420</span><sup>+</sup></span>
+              <span class="counter__value"><span data-count="950">950</span><sup>+</sup></span>
               <span class="counter__label">Happy couples</span>
             </li>
           </ul>
@@ -316,8 +414,7 @@
             <div class="story-card__media"><img src="assets/images/pf-44.webp" srcset="assets/images/pf-44-sm.webp 640w, assets/images/pf-44.webp 1600w" sizes="(min-width:1024px) 46vw, 100vw" width="1600" height="1066" alt="Bride and groom forehead to forehead beneath a sheer veil" loading="lazy" decoding="async"></div>
             <div class="story-card__caption">
               <div class="story-card__text">
-                <h3 class="story-card__names">Merin &amp; Joel</h3>
-                <span class="story-card__meta">St. Thomas Church, Munnar · January 2026</span>
+                <h3 class="story-card__names">Wedding day</h3>
               </div>
               <span class="story-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
             </div>
@@ -326,8 +423,7 @@
             <div class="story-card__media"><img src="assets/images/pf-02.webp" srcset="assets/images/pf-02-sm.webp 640w, assets/images/pf-02.webp 1600w" sizes="(min-width:1024px) 24vw, (min-width:640px) 33vw, 100vw" width="1600" height="1066" alt="Groom leaning on a tree as the bride in a mustard half-saree smiles beside him on a tree-lined lane" loading="lazy" decoding="async"></div>
             <div class="story-card__caption">
               <div class="story-card__text">
-                <h3 class="story-card__names">Aathira &amp; Vishnu</h3>
-                <span class="story-card__meta">Pre-wedding · Vembanad · October 2025</span>
+                <h3 class="story-card__names">Pre-wedding</h3>
               </div>
               <span class="story-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
             </div>
@@ -336,18 +432,16 @@
             <div class="story-card__media"><img src="assets/images/pf-51.webp" srcset="assets/images/pf-51-sm.webp 640w, assets/images/pf-51.webp 1600w" sizes="(min-width:1024px) 24vw, (min-width:640px) 33vw, 100vw" width="1600" height="1066" alt="Groom embracing his bride in a red saree among tall tropical leaves" loading="lazy" decoding="async"></div>
             <div class="story-card__caption">
               <div class="story-card__text">
-                <h3 class="story-card__names">Nimisha &amp; Alan</h3>
-                <span class="story-card__meta">Engagement · Kottayam · August 2025</span>
+                <h3 class="story-card__names">Engagement</h3>
               </div>
               <span class="story-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
             </div>
           </a>
           <a class="story-card story-card--tall" href="#portfolio" data-filter-link="pre-wedding" data-cursor="view" data-reveal-mask style="--d:0.30s">
-            <div class="story-card__media"><img src="assets/images/pf-18.webp" srcset="assets/images/pf-18-sm.webp 640w, assets/images/pf-18.webp 1066w" sizes="(min-width:1024px) 24vw, (min-width:640px) 33vw, 100vw" width="1066" height="1600" alt="Bride leaning back on her groom beside a vintage street lamp in Fort Kochi" loading="lazy" decoding="async"></div>
+            <div class="story-card__media"><img src="assets/images/pf-18.webp" srcset="assets/images/pf-18-sm.webp 640w, assets/images/pf-18.webp 1066w" sizes="(min-width:1024px) 24vw, (min-width:640px) 33vw, 100vw" width="1066" height="1600" alt="Bride leaning back on her groom beside a vintage street lamp" loading="lazy" decoding="async"></div>
             <div class="story-card__caption">
               <div class="story-card__text">
-                <h3 class="story-card__names">Sneha &amp; Rahul</h3>
-                <span class="story-card__meta">Pre-wedding · Fort Kochi · July 2025</span>
+                <h3 class="story-card__names">Couple shoot</h3>
               </div>
               <span class="story-card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
             </div>
@@ -370,39 +464,39 @@
           </div>
           <figure class="hgallery__item hgallery__item--wide">
             <div class="hgallery__frame"><img class="fill-img" src="assets/images/pf-05.webp" srcset="assets/images/pf-05-sm.webp 640w, assets/images/pf-05.webp 1600w" sizes="(min-width:1024px) 60vw, 86vw" width="1600" height="1066" alt="Groom tucking a strand of hair behind the bride’s ear on an open green field" loading="lazy" decoding="async"></div>
-            <figcaption><span>Vembanad</span><span>Golden hour</span></figcaption>
+            <figcaption><span>Golden hour</span></figcaption>
           </figure>
           <figure class="hgallery__item">
             <div class="hgallery__frame"><img class="fill-img" src="assets/images/pf-11-sm.webp" width="640" height="961" alt="Bride smiling beneath a sheer veil, holding pink roses" loading="lazy" decoding="async"></div>
-            <figcaption><span>Kottayam</span><span>The veil</span></figcaption>
+            <figcaption><span>The veil</span></figcaption>
           </figure>
           <figure class="hgallery__item hgallery__item--arch">
             <div class="hgallery__frame"><img class="fill-img" src="assets/images/pf-23-sm.webp" width="640" height="961" alt="Bride in a kasavu half-saree glancing over her shoulder in a shaded grove" loading="lazy" decoding="async"></div>
-            <figcaption><span>Thrissur</span><span>Half-saree</span></figcaption>
+            <figcaption><span>Half-saree</span></figcaption>
           </figure>
           <figure class="hgallery__item hgallery__item--wide">
             <div class="hgallery__frame"><img class="fill-img" src="assets/images/pf-42.webp" srcset="assets/images/pf-42-sm.webp 640w, assets/images/pf-42.webp 1600w" sizes="(min-width:1024px) 60vw, 86vw" width="1600" height="1066" alt="Couple framed by marigold garlands on a traditional verandah" loading="lazy" decoding="async"></div>
-            <figcaption><span>Palakkad</span><span>Tharavad</span></figcaption>
+            <figcaption><span>Tharavad</span></figcaption>
           </figure>
           <figure class="hgallery__item hgallery__item--small">
             <div class="hgallery__frame"><img class="fill-img" src="assets/images/pf-49-sm.webp" width="640" height="961" alt="Bride smiling with a cascading bouquet among misty trees" loading="lazy" decoding="async"></div>
-            <figcaption><span>Munnar</span><span>Morning mist</span></figcaption>
+            <figcaption><span>Morning mist</span></figcaption>
           </figure>
           <figure class="hgallery__item hgallery__item--wide">
             <div class="hgallery__frame"><img class="fill-img" src="assets/images/pf-37.webp" srcset="assets/images/pf-37-sm.webp 640w, assets/images/pf-37.webp 1600w" sizes="(min-width:1024px) 60vw, 86vw" width="1600" height="1066" alt="Groom in a dark suit holding his bride in a red saree among green trees" loading="lazy" decoding="async"></div>
-            <figcaption><span>Changanassery</span><span>After the rain</span></figcaption>
+            <figcaption><span>After the rain</span></figcaption>
           </figure>
           <figure class="hgallery__item hgallery__item--arch">
             <div class="hgallery__frame"><img class="fill-img" src="assets/images/pf-58-sm.webp" width="640" height="961" alt="Woman on a swing garlanded with marigolds, dressed in a cream and green set-mundu" loading="lazy" decoding="async"></div>
-            <figcaption><span>Thrissur</span><span>Onam</span></figcaption>
+            <figcaption><span>Onam</span></figcaption>
           </figure>
           <figure class="hgallery__item hgallery__item--small">
-            <div class="hgallery__frame"><img class="fill-img" src="assets/images/pf-19-sm.webp" width="640" height="961" alt="Couple hugging beneath an old lamp post on a rain-washed Fort Kochi street" loading="lazy" decoding="async"></div>
-            <figcaption><span>Fort Kochi</span><span>Lamplight</span></figcaption>
+            <div class="hgallery__frame"><img class="fill-img" src="assets/images/pf-19-sm.webp" width="640" height="961" alt="Couple hugging beneath an old lamp post on a rain-washed street" loading="lazy" decoding="async"></div>
+            <figcaption><span>Lamplight</span></figcaption>
           </figure>
           <figure class="hgallery__item">
             <div class="hgallery__frame"><img class="fill-img" src="assets/images/pf-53-sm.webp" width="640" height="961" alt="Bride seated in a red saree with her groom standing behind her on a garden path" loading="lazy" decoding="async"></div>
-            <figcaption><span>Kottayam</span><span>Garden vows</span></figcaption>
+            <figcaption><span>Garden vows</span></figcaption>
           </figure>
         </div>
       </div>
@@ -548,261 +642,197 @@
         <p class="visually-hidden" role="status" data-gallery-status></p>
 
         <div class="masonry" data-masonry>
-          <a class="masonry__item" href="assets/images/pf-46.webp" data-category="weddings" data-caption="Merin &amp; Joel · Munnar" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-46.webp" data-category="weddings" data-cursor="view">
             <img src="assets/images/pf-46-sm.webp" width="640" height="448" alt="Newlyweds standing under a spreading tree beside a misty lake" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Merin &amp; Joel · Munnar</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-28.webp" data-category="weddings portraits" data-caption="Lakshmi · Guruvayur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-28.webp" data-category="weddings portraits" data-cursor="view">
             <img src="assets/images/pf-28-sm.webp" width="640" height="961" alt="Kerala bride in a red silk saree and temple jewellery touching her earring" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Lakshmi · Guruvayur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-18.webp" data-category="pre-wedding" data-caption="Sneha &amp; Rahul · Fort Kochi" data-cursor="view">
-            <img src="assets/images/pf-18-sm.webp" width="640" height="961" alt="Bride leaning back on her groom beside a vintage street lamp in Fort Kochi" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Sneha &amp; Rahul · Fort Kochi</span>
+          <a class="masonry__item" href="assets/images/pf-18.webp" data-category="pre-wedding" data-cursor="view">
+            <img src="assets/images/pf-18-sm.webp" width="640" height="961" alt="Bride leaning back on her groom beside a vintage street lamp" loading="lazy" decoding="async">
           </a>
-          <a class="masonry__item" href="assets/images/pf-63.webp" data-category="weddings" data-caption="Anjana &amp; Midhun · Alappuzha" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-63.webp" data-category="weddings" data-cursor="view">
             <img src="assets/images/pf-63-sm.webp" width="640" height="426" alt="Bride and groom in jasmine and rose garlands laughing under a floral ring" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Anjana &amp; Midhun · Alappuzha</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-04.webp" data-category="pre-wedding candid" data-caption="Aathira &amp; Vishnu · Vembanad" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-04.webp" data-category="pre-wedding candid" data-cursor="view">
             <img src="assets/images/pf-04-sm.webp" width="640" height="961" alt="Close portrait of a smiling bride cheek to cheek with her groom" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Aathira &amp; Vishnu · Vembanad</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-44.webp" data-category="weddings" data-caption="Merin &amp; Joel · Munnar" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-44.webp" data-category="weddings" data-cursor="view">
             <img src="assets/images/pf-44-sm.webp" width="640" height="426" alt="Bride and groom forehead to forehead beneath a sheer veil" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Merin &amp; Joel · Munnar</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-23.webp" data-category="portraits" data-caption="Gopika · Thrissur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-23.webp" data-category="portraits" data-cursor="view">
             <img src="assets/images/pf-23-sm.webp" width="640" height="961" alt="Bride in a kasavu half-saree glancing over her shoulder in a shaded grove" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Gopika · Thrissur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-40.webp" data-category="pre-wedding" data-caption="Devika &amp; Arjun · Palakkad" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-40.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-40-sm.webp" width="640" height="426" alt="Couple embracing on the verandah of a traditional Kerala tharavad decorated with marigolds" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Devika &amp; Arjun · Palakkad</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-12.webp" data-category="candid" data-caption="Ann &amp; Kevin · Kottayam" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-12.webp" data-category="candid" data-cursor="view">
             <img src="assets/images/pf-12-sm.webp" width="640" height="961" alt="Bride lifting her veil with a soft smile" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Ann &amp; Kevin · Kottayam</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-34.webp" data-category="weddings" data-caption="Lakshmi &amp; Hari · Guruvayur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-34.webp" data-category="weddings" data-cursor="view">
             <img src="assets/images/pf-34-sm.webp" width="640" height="1028" alt="Bride and groom in traditional Kerala attire under a floral wedding arch" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Lakshmi &amp; Hari · Guruvayur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-55.webp" data-category="portraits" data-caption="Onam portraits · Thrissur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-55.webp" data-category="portraits" data-cursor="view">
             <img src="assets/images/pf-55-sm.webp" width="640" height="961" alt="Woman in a traditional Kerala set-mundu holding a flower-decked swing rope" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Onam portraits · Thrissur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-19.webp" data-category="pre-wedding candid" data-caption="Sneha &amp; Rahul · Fort Kochi" data-cursor="view">
-            <img src="assets/images/pf-19-sm.webp" width="640" height="961" alt="Couple hugging beneath an old lamp post on a rain-washed Fort Kochi street" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Sneha &amp; Rahul · Fort Kochi</span>
+          <a class="masonry__item" href="assets/images/pf-19.webp" data-category="pre-wedding candid" data-cursor="view">
+            <img src="assets/images/pf-19-sm.webp" width="640" height="961" alt="Couple hugging beneath an old lamp post on a rain-washed street" loading="lazy" decoding="async">
           </a>
-          <a class="masonry__item" href="assets/images/pf-09.webp" data-category="weddings candid" data-caption="Ann &amp; Kevin · Kottayam" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-09.webp" data-category="weddings candid" data-cursor="view">
             <img src="assets/images/pf-09-sm.webp" width="640" height="961" alt="Bride leaning over her seated groom in a black tuxedo, both laughing" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Ann &amp; Kevin · Kottayam</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-61.webp" data-category="pre-wedding" data-caption="Anjana &amp; Midhun · Alappuzha" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-61.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-61-sm.webp" width="640" height="426" alt="Couple sitting together on a wooden boat on the shore on a misty morning" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Anjana &amp; Midhun · Alappuzha</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-30.webp" data-category="candid" data-caption="Fathima · Kozhikode" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-30.webp" data-category="candid" data-cursor="view">
             <img src="assets/images/pf-30-sm.webp" width="640" height="426" alt="Detail of a bride’s gold choker and smile framed by palm leaves" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Fathima · Kozhikode</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-14.webp" data-category="weddings" data-caption="Ann &amp; Kevin · Kottayam" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-14.webp" data-category="weddings" data-cursor="view">
             <img src="assets/images/pf-14-sm.webp" width="640" height="961" alt="Newlyweds standing together at the church altar after the ceremony" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Ann &amp; Kevin · Kottayam</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-58.webp" data-category="portraits" data-caption="Onam portraits · Thrissur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-58.webp" data-category="portraits" data-cursor="view">
             <img src="assets/images/pf-58-sm.webp" width="640" height="961" alt="Woman on a swing garlanded with marigolds, dressed in a cream and green set-mundu" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Onam portraits · Thrissur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-02.webp" data-category="pre-wedding" data-caption="Aathira &amp; Vishnu · Vembanad" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-02.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-02-sm.webp" width="640" height="426" alt="Groom leaning on a tree as the bride in a mustard half-saree smiles beside him on a tree-lined lane" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Aathira &amp; Vishnu · Vembanad</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-49.webp" data-category="weddings portraits" data-caption="Merin · Munnar" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-49.webp" data-category="weddings portraits" data-cursor="view">
             <img src="assets/images/pf-49-sm.webp" width="640" height="961" alt="Bride smiling with a cascading bouquet among misty trees" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Merin · Munnar</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-26.webp" data-category="candid pre-wedding" data-caption="Gopika &amp; Nithin · Thrissur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-26.webp" data-category="candid pre-wedding" data-cursor="view">
             <img src="assets/images/pf-26-sm.webp" width="640" height="426" alt="Close-up of the couple’s hands entwined, red bangles on the bride’s wrist" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Gopika &amp; Nithin · Thrissur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-36.webp" data-category="weddings" data-caption="Riya &amp; Ebin · Changanassery" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-36.webp" data-category="weddings" data-cursor="view">
             <img src="assets/images/pf-36-sm.webp" width="640" height="961" alt="Bride in a white lace gown and veil smiling in soft natural light" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Riya &amp; Ebin · Changanassery</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-43.webp" data-category="pre-wedding" data-caption="Devika &amp; Arjun · Palakkad" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-43.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-43-sm.webp" width="640" height="426" alt="Couple sheltering beneath a white umbrella in the monsoon rain" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Devika &amp; Arjun · Palakkad</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-56.webp" data-category="portraits candid" data-caption="Onam portraits · Thrissur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-56.webp" data-category="portraits candid" data-cursor="view">
             <img src="assets/images/pf-56-sm.webp" width="640" height="961" alt="Woman in a set-mundu sitting on old stone steps, resting her chin on her hand" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Onam portraits · Thrissur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-08.webp" data-category="weddings" data-caption="Ann &amp; Kevin · Kottayam" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-08.webp" data-category="weddings" data-cursor="view">
             <img src="assets/images/pf-08-sm.webp" width="640" height="961" alt="Christian bride in an ivory saree holding a bouquet of pink roses" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Ann &amp; Kevin · Kottayam</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-64.webp" data-category="pre-wedding" data-caption="Anjana &amp; Midhun · Alappuzha" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-64.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-64-sm.webp" width="640" height="961" alt="Couple walking beside a lake under a tree with yellow blossoms" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Anjana &amp; Midhun · Alappuzha</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-31.webp" data-category="candid portraits" data-caption="Fathima · Kozhikode" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-31.webp" data-category="candid portraits" data-cursor="view">
             <img src="assets/images/pf-31-sm.webp" width="640" height="961" alt="Bride adjusting her gold bangles, eyes lowered in a soft smile" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Fathima · Kozhikode</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-51.webp" data-category="pre-wedding" data-caption="Nimisha &amp; Alan · Kottayam" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-51.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-51-sm.webp" width="640" height="426" alt="Groom embracing his bride in a red saree among tall tropical leaves" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Nimisha &amp; Alan · Kottayam</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-13.webp" data-category="portraits" data-caption="Ann · Kottayam" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-13.webp" data-category="portraits" data-cursor="view">
             <img src="assets/images/pf-13-sm.webp" width="640" height="961" alt="Profile portrait of a bride adjusting her hair, her veil framing her face" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Ann · Kottayam</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-45.webp" data-category="weddings" data-caption="Merin &amp; Joel · Munnar" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-45.webp" data-category="weddings" data-cursor="view">
             <img src="assets/images/pf-45-sm.webp" width="640" height="961" alt="Couple walking hand in hand through sunlit mist on a stone path" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Merin &amp; Joel · Munnar</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-22.webp" data-category="pre-wedding candid" data-caption="Sneha &amp; Rahul · Fort Kochi" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-22.webp" data-category="pre-wedding candid" data-cursor="view">
             <img src="assets/images/pf-22-sm.webp" width="640" height="961" alt="Bride twirling in a floral dress as her groom follows along a wet heritage street" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Sneha &amp; Rahul · Fort Kochi</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-62.webp" data-category="candid weddings" data-caption="Lakshmi · Guruvayur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-62.webp" data-category="candid weddings" data-cursor="view">
             <img src="assets/images/pf-62-sm.webp" width="640" height="426" alt="Close-up of a bride’s layered temple jewellery and maroon silk saree" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Lakshmi · Guruvayur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-38.webp" data-category="weddings" data-caption="Riya &amp; Ebin · Changanassery" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-38.webp" data-category="weddings" data-cursor="view">
             <img src="assets/images/pf-38-sm.webp" width="640" height="426" alt="Couple sharing a tender moment beneath a flowing bridal veil" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Riya &amp; Ebin · Changanassery</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-57.webp" data-category="portraits" data-caption="Onam portraits · Thrissur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-57.webp" data-category="portraits" data-cursor="view">
             <img src="assets/images/pf-57-sm.webp" width="640" height="800" alt="Woman seated on the steps of a white heritage doorway in a kasavu set-mundu" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Onam portraits · Thrissur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-16.webp" data-category="weddings" data-caption="Ann &amp; Kevin · Reception" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-16.webp" data-category="weddings" data-cursor="view">
             <img src="assets/images/pf-16-sm.webp" width="640" height="961" alt="Couple walking through a garden of pink bougainvillea, the bride in a rose silk saree" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Ann &amp; Kevin · Reception</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-05.webp" data-category="pre-wedding" data-caption="Aathira &amp; Vishnu · Vembanad" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-05.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-05-sm.webp" width="640" height="426" alt="Groom tucking a strand of hair behind the bride’s ear on an open green field" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Aathira &amp; Vishnu · Vembanad</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-29.webp" data-category="candid portraits" data-caption="Fathima · Kozhikode" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-29.webp" data-category="candid portraits" data-cursor="view">
             <img src="assets/images/pf-29-sm.webp" width="640" height="961" alt="Bride in a beige lehenga laughing with her hands resting on her necklace" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Fathima · Kozhikode</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-47.webp" data-category="weddings candid" data-caption="Merin &amp; Joel · Munnar" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-47.webp" data-category="weddings candid" data-cursor="view">
             <img src="assets/images/pf-47-sm.webp" width="640" height="426" alt="Bride and groom holding hands close together, dressed in white and black" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Merin &amp; Joel · Munnar</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-20.webp" data-category="pre-wedding" data-caption="Sneha &amp; Rahul · Fort Kochi" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-20.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-20-sm.webp" width="640" height="961" alt="Couple walking together along a heritage street with yellow colonial facades" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Sneha &amp; Rahul · Fort Kochi</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-59.webp" data-category="portraits" data-caption="Onam portraits · Thrissur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-59.webp" data-category="portraits" data-cursor="view">
             <img src="assets/images/pf-59-sm.webp" width="640" height="923" alt="Woman holding a brass plate of flowers on a tree-lined road" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Onam portraits · Thrissur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-10.webp" data-category="weddings candid" data-caption="Ann &amp; Kevin · Kottayam" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-10.webp" data-category="weddings candid" data-cursor="view">
             <img src="assets/images/pf-10-sm.webp" width="640" height="961" alt="Bride touching her cheek as her groom looks up at her, bouquet in hand" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Ann &amp; Kevin · Kottayam</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-42.webp" data-category="pre-wedding" data-caption="Devika &amp; Arjun · Palakkad" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-42.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-42-sm.webp" width="640" height="426" alt="Couple framed by marigold garlands on a traditional verandah" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Devika &amp; Arjun · Palakkad</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-33.webp" data-category="portraits" data-caption="Fathima · Kozhikode" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-33.webp" data-category="portraits" data-cursor="view">
             <img src="assets/images/pf-33-sm.webp" width="640" height="961" alt="Bride in a silver gown walking down a red-earth path lined with coconut palms" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Fathima · Kozhikode</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-53.webp" data-category="pre-wedding" data-caption="Nimisha &amp; Alan · Kottayam" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-53.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-53-sm.webp" width="640" height="961" alt="Bride seated in a red saree with her groom standing behind her on a garden path" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Nimisha &amp; Alan · Kottayam</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-35.webp" data-category="weddings candid" data-caption="Merin &amp; Joel · Munnar" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-35.webp" data-category="weddings candid" data-cursor="view">
             <img src="assets/images/pf-35-sm.webp" width="640" height="426" alt="Close-up of hands joined over a ceremony booklet during the vows" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Merin &amp; Joel · Munnar</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-24.webp" data-category="portraits" data-caption="Gopika · Thrissur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-24.webp" data-category="portraits" data-cursor="view">
             <img src="assets/images/pf-24-sm.webp" width="640" height="961" alt="Bride in a cream and pink half-saree posing gracefully between dense green foliage" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Gopika · Thrissur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-01.webp" data-category="pre-wedding" data-caption="Aathira &amp; Vishnu · Vembanad" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-01.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-01-sm.webp" width="640" height="426" alt="Couple in coordinated purple and mustard traditional wear embracing on a misty tree-lined path" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Aathira &amp; Vishnu · Vembanad</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-54.webp" data-category="weddings portraits" data-caption="Merin · Munnar" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-54.webp" data-category="weddings portraits" data-cursor="view">
             <img src="assets/images/pf-54-sm.webp" width="640" height="961" alt="Close portrait of a bride with eyes lowered beside a bouquet of pastel roses" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Merin · Munnar</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-37.webp" data-category="pre-wedding" data-caption="Riya &amp; Ebin · Changanassery" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-37.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-37-sm.webp" width="640" height="426" alt="Groom in a dark suit holding his bride in a red saree among green trees" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Riya &amp; Ebin · Changanassery</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-11.webp" data-category="weddings candid" data-caption="Ann &amp; Kevin · Kottayam" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-11.webp" data-category="weddings candid" data-cursor="view">
             <img src="assets/images/pf-11-sm.webp" width="640" height="961" alt="Bride smiling beneath a sheer veil, holding pink roses" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Ann &amp; Kevin · Kottayam</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-60.webp" data-category="portraits candid" data-caption="Onam portraits · Thrissur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-60.webp" data-category="portraits candid" data-cursor="view">
             <img src="assets/images/pf-60-sm.webp" width="640" height="961" alt="Woman twirling her green shawl on a shaded road" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Onam portraits · Thrissur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-15.webp" data-category="weddings portraits" data-caption="Kevin · Kottayam" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-15.webp" data-category="weddings portraits" data-cursor="view">
             <img src="assets/images/pf-15-sm.webp" width="640" height="961" alt="Groom in a tuxedo posing in a bright hallway, reflected on the polished floor" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Kevin · Kottayam</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-25.webp" data-category="pre-wedding" data-caption="Gopika &amp; Nithin · Thrissur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-25.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-25-sm.webp" width="640" height="426" alt="Groom in a white kurta embracing the bride in a pink and gold half-saree" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Gopika &amp; Nithin · Thrissur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-32.webp" data-category="portraits" data-caption="Fathima · Kozhikode" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-32.webp" data-category="portraits" data-cursor="view">
             <img src="assets/images/pf-32-sm.webp" width="640" height="961" alt="Portrait of a bride in gold jewellery with a playful pose" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Fathima · Kozhikode</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-17.webp" data-category="weddings" data-caption="Ann &amp; Kevin · Reception" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-17.webp" data-category="weddings" data-cursor="view">
             <img src="assets/images/pf-17-sm.webp" width="640" height="426" alt="Couple sharing a quiet moment on a balcony amid tropical greenery and pink flowers" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Ann &amp; Kevin · Reception</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-41.webp" data-category="pre-wedding" data-caption="Devika &amp; Arjun · Palakkad" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-41.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-41-sm.webp" width="640" height="426" alt="Aerial view of a couple standing on the tiled rooftops of an old Kerala home" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Devika &amp; Arjun · Palakkad</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-48.webp" data-category="weddings" data-caption="Merin &amp; Joel · Munnar" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-48.webp" data-category="weddings" data-cursor="view">
             <img src="assets/images/pf-48-sm.webp" width="640" height="1004" alt="Bride in a white saree holding a bouquet in a misty, sunlit garden" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Merin &amp; Joel · Munnar</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-21.webp" data-category="candid portraits" data-caption="Gopika · Thrissur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-21.webp" data-category="candid portraits" data-cursor="view">
             <img src="assets/images/pf-21-sm.webp" width="640" height="426" alt="Bride in a pink blouse and kasavu half-saree laughing in a lush green garden" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Gopika · Thrissur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-06.webp" data-category="pre-wedding" data-caption="Aathira &amp; Vishnu · Vembanad" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-06.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-06-sm.webp" width="640" height="426" alt="Couple embracing on a lakeside lawn as an aircraft passes overhead" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Aathira &amp; Vishnu · Vembanad</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-39.webp" data-category="weddings portraits" data-caption="Ebin · Getting ready" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-39.webp" data-category="weddings portraits" data-cursor="view">
             <img src="assets/images/pf-39-sm.webp" width="640" height="961" alt="Groom adjusting his bow tie beside a tall window before the ceremony" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Ebin · Getting ready</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-50.webp" data-category="pre-wedding" data-caption="Nimisha &amp; Alan · Kottayam" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-50.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-50-sm.webp" width="640" height="426" alt="Couple sitting close together on a flower-decorated staircase" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Nimisha &amp; Alan · Kottayam</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-27.webp" data-category="portraits" data-caption="Gopika · Thrissur" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-27.webp" data-category="portraits" data-cursor="view">
             <img src="assets/images/pf-27-sm.webp" width="640" height="961" alt="Bride smiling as she walks along a forest path in a cream and pink half-saree" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Gopika · Thrissur</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-03.webp" data-category="pre-wedding" data-caption="Aathira &amp; Vishnu · Vembanad" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-03.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-03-sm.webp" width="640" height="961" alt="Couple walking hand in hand across a green lawn in soft morning light" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Aathira &amp; Vishnu · Vembanad</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-52.webp" data-category="pre-wedding" data-caption="Nimisha &amp; Alan · Kottayam" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-52.webp" data-category="pre-wedding" data-cursor="view">
             <img src="assets/images/pf-52-sm.webp" width="640" height="426" alt="Couple standing back to back beside a white picket fence in a garden" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">Nimisha &amp; Alan · Kottayam</span>
           </a>
-          <a class="masonry__item" href="assets/images/pf-07.webp" data-category="portraits" data-caption="First birthday · Kochi" data-cursor="view">
+          <a class="masonry__item" href="assets/images/pf-07.webp" data-category="portraits" data-cursor="view">
             <img src="assets/images/pf-07-sm.webp" width="640" height="961" alt="Little boy in a green shirt sitting on a party prop beside balloons at his first-birthday shoot" loading="lazy" decoding="async">
-            <span class="masonry__cap" aria-hidden="true">First birthday · Kochi</span>
           </a>
         </div>
         <p class="masonry__empty" data-gallery-empty hidden>No photographs in this category yet.</p>
@@ -852,15 +882,15 @@
             <div class="slider__viewport" data-slider-viewport aria-live="off">
               <figure class="slide is-active" data-slide role="group" aria-roledescription="slide" aria-label="1 of 3">
                 <blockquote><p>We barely noticed the cameras, yet every glance and every happy tear is in our album. Opening it feels like living the day all over again.</p></blockquote>
-                <figcaption>Ann &amp; Kevin<span>Married in Kottayam</span></figcaption>
+                <figcaption>Ance &amp; Sneha</figcaption>
               </figure>
               <figure class="slide" data-slide role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
                 <blockquote><p>From the first coffee to the final album they were calm, kind and endlessly patient. Our families still talk about the film every time we meet.</p></blockquote>
-                <figcaption>Gopika &amp; Nithin<span>Married in Thrissur</span></figcaption>
+                <figcaption>Ajai &amp; Keerthi</figcaption>
               </figure>
               <figure class="slide" data-slide role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
                 <blockquote><p>Monsoon clouds rolled in an hour before our shoot. They simply smiled, found the light, and gave us the most beautiful pictures we own.</p></blockquote>
-                <figcaption>Nimisha &amp; Alan<span>Engaged in Kottayam</span></figcaption>
+                <figcaption>Geogy &amp; Rajalakshmi</figcaption>
               </figure>
             </div>
             <div class="slider__nav">
@@ -1033,24 +1063,22 @@
             <div class="form-panel" data-form-panel data-reveal>
               <!--
                 ==================================================================
-                ENQUIRIES ARE EMAILED VIA FormSubmit (https://formsubmit.co) —
-                free, no account, works on GitHub Pages.
+                ENQUIRIES ARE EMAILED VIA Web3Forms (https://web3forms.com) —
+                free, works on GitHub Pages.
 
-                RECEIVING INBOX = the address at the end of the action URL below
-                (paappansframes@gmail.com).
-
-                ONE-TIME ACTIVATION: the first enquiry sent to a new address is
-                not delivered — FormSubmit emails that inbox an "Activate Form"
-                link instead. Click it once; after that every enquiry arrives.
+                RECEIVING INBOX = the email the access key below was created
+                for (paappansframes@gmail.com). To get the key: open
+                web3forms.com, enter that email, click "Create Access Key",
+                and copy the key from the email they send.
                 ==================================================================
               -->
-              <form class="form" action="https://formsubmit.co/ajax/paappansframes@gmail.com" method="post" name="enquiry" data-validate>
-                <!-- FormSubmit settings: subject, table layout, no captcha page -->
-                <input type="hidden" name="_subject" value="New wedding enquiry — Paappans Frames website">
-                <input type="hidden" name="_template" value="table">
-                <input type="hidden" name="_captcha" value="false">
-                <!-- Spam trap: hidden from people; bots that fill it are rejected -->
-                <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+              <form class="form" action="https://api.web3forms.com/submit" method="post" name="enquiry" data-validate>
+                <!-- PLACEHOLDER: replace YOUR_WEB3FORMS_ACCESS_KEY with the real key -->
+                <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                <input type="hidden" name="subject" value="New wedding enquiry — Paappans Frames website">
+                <input type="hidden" name="from_name" value="Paappans Frames website">
+                <!-- Spam trap: hidden from people; bots that tick it are rejected -->
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
                 <div class="field">
                   <input class="field__input" id="c-name" name="name" type="text" placeholder=" " autocomplete="name" required>
                   <label class="field__label" for="c-name">Your name <abbr title="required">*</abbr></label>
@@ -1206,7 +1234,7 @@
       <div class="site-footer__grid">
         <div class="site-footer__brand">
           <a href="#top" aria-label="Paappans Frames — back to top">
-            <img src="assets/logo/logo-light.svg" width="262" height="64" alt="Paappans Frames" loading="lazy">
+            <img src="assets/logo/logo-stacked-light.webp" width="690" height="602" alt="Paappans Frames — Wedding Company" loading="lazy" decoding="async">
           </a>
           <p>Wedding photography and cinematic films, rooted in Kerala. Candid, timeless and full of feeling — made for the families who will treasure them.</p>
           <div class="socials" style="margin-top:1.5rem">

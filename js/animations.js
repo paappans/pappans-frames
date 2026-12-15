@@ -27,7 +27,7 @@
   } catch (e) {}
 
   if (root.classList.contains('show-preloader') && preloader && !noAnim) {
-    // Monogram draws for ~0.95s, then a 0.55s curtain wipe: total < 1.5s
+    // Logo mark wipes in for ~0.9s, then a 0.55s curtain wipe: total < 1.5s
     setTimeout(function () {
       preloader.classList.add('is-leaving');
       markReady();

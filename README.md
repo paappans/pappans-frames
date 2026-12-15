@@ -43,7 +43,17 @@ If either fails to load, the site still works. You'll get system fonts or normal
 3. Go to **Settings → Pages → Build and deployment**. Under **Source**, choose **Deploy from a branch**, select `main` and `/ (root)`, then click **Save**.
 4. The site goes live at `https://<username>.github.io/<repo>/`. Every path is relative, so it works at that address or on a custom domain.
 
-GitHub Pages can't receive form submissions itself, so the enquiry form emails through FormSubmit (see below).
+GitHub Pages can't receive form submissions itself, so the enquiry form emails through Web3Forms (see below).
+
+---
+
+## SEO and link previews
+
+- **Site address.** `index.html` (canonical, `og:*`, `twitter:*`, JSON-LD), `robots.txt` and `sitemap.xml` all use `https://www.paappansframes.com/`. If the site is served from another address, find and replace it in all three files. `robots.txt` and `sitemap.xml` only work at the root of a domain, so they do nothing on a `github.io/<repo>/` address.
+- **Link previews** (WhatsApp, Facebook, Instagram DMs, LinkedIn, X, iMessage) use `assets/images/og-image.jpg` (1200 × 630 JPEG, keep it under 300 KB for WhatsApp). To change it, replace the file and update `og:image:alt` / `twitter:image:alt`. Apps cache previews: after a change, re-scrape at the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) (this also refreshes WhatsApp and Instagram).
+- **Structured data** (JSON-LD in `<head>`): business, founder, services and the FAQ. If you edit the services or FAQ on the page, update the matching text there. Test with Google's [Rich Results Test](https://search.google.com/test/rich-results).
+- **After launch:** add the site to [Google Search Console](https://search.google.com/search-console), submit `sitemap.xml`, and link the website from the studio's Google Business Profile and Instagram bio. Those two steps matter more for local search than anything on the page.
+- `sitemap.xml` lists the photos for Google Images. If you add or remove photos, update it (or bump `<lastmod>`).
 
 ---
 
@@ -51,9 +61,10 @@ GitHub Pages can't receive form submissions itself, so the enquiry form emails t
 
 ```
 ├── index.html                  the whole site
+├── robots.txt, sitemap.xml     for search engines (see SEO and link previews)
 ├── assets/
 │   ├── images/                 all photos as WebP: pf-NN.webp (full size) + pf-NN-sm.webp (640px), og-image.jpg
-│   ├── logo/                   logo.svg (dark), logo-light.svg (footer), favicon.svg
+│   ├── logo/                   logo + favicon files (see Rebranding → Logo)
 │   └── icons/                  stand-alone copies of the SVG icons used inline in the page
 ├── css/
 │   ├── variables.css           ★ ALL brand tokens: colours, fonts, type scale, spacing, radii, easing
@@ -79,13 +90,16 @@ The original JPEGs were moved out of the site to `../pappans-frames-original-pho
 ## Rebranding checklist
 
 ### 1. Logo
-Replace the three files in `assets/logo/`, keeping the same file names:
+All logo files are in `assets/logo/`. Each is the brand logo recoloured to the site palette (forest `#1f3a2c`, cream `#f5efe4`) on a transparent background:
 
-- `logo.svg`: dark version, used in the header once you scroll and it turns ivory. The current file is 262 × 64. Any horizontal logo works, and the header sets its width in CSS (`.brand__logo` in `css/layout.css`).
-- `logo-light.svg`: light version, used in the header over the dark hero photo and in the footer.
-- `favicon.svg`: square browser-tab icon.
+- `logo.webp`: header logo, forest (side-by-side version: mark + "PAAPPANS FRAMES / WEDDING COMPANY"). Shown once you scroll and the header turns ivory. Its width is set in CSS (`.brand__logo` in `css/layout.css`).
+- `logo-light.webp`: the same in cream, shown in the header over the dark hero photo.
+- `logo-stacked-light.webp`: full stacked logo in cream, used in the footer.
+- `logo-stacked.webp`: full stacked logo in forest, used as the `logo` in the JSON-LD block (Google).
+- `mark.webp`: the mark alone in forest, used by the preloader (wipes in from left to right).
+- `favicon-48.png`, `apple-touch-icon.png`: browser-tab and home-screen icons (cream mark on forest). These stay PNG because not every browser accepts WebP icons.
 
-The **preloader monogram** that draws itself is inline SVG near the top of `index.html` (`<div class="preloader">`). Replace its `<path d="…">` values with your new monogram's paths, or delete the block to switch the preloader off.
+To change the logo again, replace these files keeping the same names and pixel ratios, or update the `width`/`height` attributes in `index.html` to match.
 
 ### 2. Studio name
 Find and replace `Paappans Frames` in `index.html`. Also check:
@@ -131,7 +145,7 @@ All of these are realistic but invented, so check or replace them before launch:
 
 - couple names, venues and dates
 - testimonials
-- counters (650+ celebrations, 9 years, …)
+- counters (2,000+ events, 11 years, 70+ destinations, 950+ couples)
 - FAQ answers
 
 The founder section (Eldho Joseph) uses real copy and photo (`assets/images/founder-eldho*.webp`).
@@ -140,12 +154,13 @@ The founder section (Eldho Joseph) uses real copy and photo (`assets/images/foun
 
 ## Connecting the enquiry form
 
-The form (name, email, phone required; message optional) is emailed through [FormSubmit](https://formsubmit.co): free, no account, works on GitHub Pages. `js/form.js` POSTs it with `fetch`. Every message is a popup toast, with no inline text: validation errors, "Thank you", and send failures. Invalid fields also get a red outline.
+The form (name, email, phone required; message optional) is emailed through [Web3Forms](https://web3forms.com): free (250 enquiries a month), works on GitHub Pages. `js/form.js` POSTs it with `fetch`. Every message is a popup toast, with no inline text: validation errors, "Thank you", and send failures. Invalid fields also get a red outline.
 
-- **Which inbox:** the address at the end of the form's `action` (`https://formsubmit.co/ajax/ADDRESS`). It's currently `paappansframes@gmail.com`.
-- **Activation:** the first enquiry sent to a new address isn't delivered. FormSubmit emails that inbox an "Activate Form" link instead, and the site shows a toast saying so. Click the link once, and from then on every enquiry arrives.
+- **Which inbox:** the one the access key was created for. The key goes in the hidden `access_key` field inside the form in `index.html` (it starts as the placeholder `YOUR_WEB3FORMS_ACCESS_KEY`).
+- **Getting the key:** open [web3forms.com](https://web3forms.com), enter `paappansframes@gmail.com`, click "Create Access Key", and copy the key from the email Web3Forms sends. The key is safe to have in the page: it can only send to that inbox.
+- Until the key is added, pressing Send shows a toast asking visitors to use WhatsApp or email instead.
 - Set `USE_REMOTE = false` in `js/form.js` to demo the form without sending.
-- FormSubmit's server was down (Cloudflare 521) on 2026-12-08. While it's down, visitors get the error toast pointing them to WhatsApp. [Web3Forms](https://web3forms.com) is a drop-in alternative if that keeps happening.
+- Switched from FormSubmit on 2026-12-14 because formsubmit.co kept going down (Cloudflare 521 on 2026-12-08, 522 on 2026-12-14).
 - `PF.toast('Message', 'success' | 'error')` can show the same popup from any script.
 
 The footer newsletter field is front-end only (`main.js`, "Newsletter"). Connect it to Mailchimp, Brevo or similar the same way.
@@ -154,7 +169,7 @@ The footer newsletter field is front-end only (`main.js`, "Newsletter"). Connect
 
 ## Editing photos and content
 
-- **Add a portfolio photo:** make the two WebP files (below), then copy an existing `<a class="masonry__item">` block in the Portfolio section. Set `href` (the full-size WebP), `data-category` (space-separated: `weddings pre-wedding candid portraits`), `data-caption`, and the `<img>` `width`/`height`/`alt`. The layout is calculated from `width`/`height`, so keep those accurate.
+- **Add a portfolio photo:** make the two WebP files (below), then copy an existing `<a class="masonry__item">` block in the Portfolio section. Set `href` (the full-size WebP), `data-category` (space-separated: `weddings pre-wedding candid portraits`), and the `<img>` `width`/`height`/`alt`. The layout is calculated from `width`/`height`, so keep those accurate. Captions are switched off on purpose (the names and places were not correct); to show one, add `data-caption="…"` (lightbox) and a `<span class="masonry__cap" aria-hidden="true">…</span>` (hover).
 - **Photos per "Show more" click:** `pageSize()` in `js/gallery.js` (12 on tablet and desktop, 8 on mobile).
 - **Make the WebP files** for a new photo with ffmpeg (or any image tool such as squoosh.app):
   ```bash
