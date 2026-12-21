@@ -156,8 +156,8 @@ The founder section (Eldho Joseph) uses real copy and photo (`assets/images/foun
 
 The form (name, email, phone required; message optional) is emailed through [Web3Forms](https://web3forms.com): free (250 enquiries a month), works on GitHub Pages. `js/form.js` POSTs it with `fetch`. Every message is a popup toast, with no inline text: validation errors, "Thank you", and send failures. Invalid fields also get a red outline.
 
-- **Which inbox:** the one the access key was created for. The key goes in the hidden `access_key` field inside the form in `index.html` (it starts as the placeholder `YOUR_WEB3FORMS_ACCESS_KEY`).
-- **Getting the key:** open [web3forms.com](https://web3forms.com), enter `paappansframes@gmail.com`, click "Create Access Key", and copy the key from the email Web3Forms sends. The key is safe to have in the page: it can only send to that inbox.
+- **Which inbox:** the one the access key was created for. The key goes in the hidden `access_key` field inside the form in `index.html`.
+- **Getting a new key:** open [web3forms.com](https://web3forms.com), enter `paappansframes@gmail.com`, click "Create Access Key", and copy the key from the email Web3Forms sends. The key is safe to have in the page: it can only send to that inbox.
 - Until the key is added, pressing Send shows a toast asking visitors to use WhatsApp or email instead.
 - Set `USE_REMOTE = false` in `js/form.js` to demo the form without sending.
 - Switched from FormSubmit on 2026-12-14 because formsubmit.co kept going down (Cloudflare 521 on 2026-12-08, 522 on 2026-12-14).
